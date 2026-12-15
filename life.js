@@ -2,7 +2,8 @@
    Rendered with WebGL (all ~10k tiles in one draw call, animated in the vertex shader).
    Falls back to a 2D canvas if WebGL is not available. */
 (function () {
-  const N = PIX.n;
+  /* two data sets: PIX (112x112, phones / 2D fallback) and PIXH (224x224, loaded on demand for big frames) */
+  let SRC = PIX, N = PIX.n;
   const LV = [0, 70, 140, 205, 255];
   const COL = LV.map(v => 'rgb(' + v + ',' + v + ',' + v + ')');
   const names = ['hero', 'aitu', 'school'];
@@ -12,20 +13,25 @@
   // deterministic randomness so the swarm looks the same every visit
   let seed = 20260612;
   const rnd = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
-  const D = new Float32Array(N * N), OX = new Float32Array(N * N), OY = new Float32Array(N * N), IX = new Float32Array(N * N), IY = new Float32Array(N * N);
-  for (let i = 0; i < N * N; i++) {
-    D[i] = rnd();
-    OX[i] = (rnd() - 0.3) * 1.0;   // leaving tiles drift up and to the right
-    OY[i] = (rnd() - 0.8) * 1.0;
-    IX[i] = (rnd() - 0.7) * 1.0;   // arriving tiles come from below left
-    IY[i] = (rnd() - 0.2) * 1.0;
+  let D, OX, OY, IX, IY;
+  function setData(d) {
+    SRC = d; N = d.n; seed = 20260612;
+    D = new Float32Array(N * N); OX = new Float32Array(N * N); OY = new Float32Array(N * N); IX = new Float32Array(N * N); IY = new Float32Array(N * N);
+    for (let i = 0; i < N * N; i++) {
+      D[i] = rnd();
+      OX[i] = (rnd() - 0.3) * 1.0;   // leaving tiles drift up and to the right
+      OY[i] = (rnd() - 0.8) * 1.0;
+      IX[i] = (rnd() - 0.7) * 1.0;   // arriving tiles come from below left
+      IY[i] = (rnd() - 0.2) * 1.0;
+    }
   }
+  setData(PIX);
 
   const canvas = document.getElementById('stage');
   const cap = document.getElementById('cap');
   const secs = [...document.querySelectorAll('.texts section')];
   const MARGIN = 0.3;
-  let S = 0, tile = 0, off = 0, dpr = 1;
+  let S = 0, Sd = 0, tile = 0, off = 0, dpr = 1;   // S: frame css px, Sd: frame device px
   let target = 0, cur = 0, raf = 0, lastLabel = -1, lastT = 0;
 
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -69,7 +75,7 @@
 
   function buildBuffers() {
     return names.map(k => {
-      const s = PIX[k];
+      const s = SRC[k];
       let cnt = 0;
       for (let i = 0; i < N * N; i++) if (s[i] !== '0') cnt++;
       const data = new Float32Array(cnt * 6 * 12);
@@ -114,13 +120,19 @@
       ['uT', 'uMode', 'uTile', 'uOff', 'uFly', 'uCanvas'].forEach(n => { U[n] = g.getUniformLocation(p, n); });
       g.enableVertexAttribArray(0); g.enableVertexAttribArray(1); g.enableVertexAttribArray(2);
       g.clearColor(0, 0, 0, 0);
-      bufs = buildBuffers();
+      bufs = null;
+      swapBuffers();
       return true;
     } catch (e) {
       console.warn('WebGL unavailable, using 2D fallback:', e);
       gl = null;
       return false;
     }
+  }
+
+  function swapBuffers() {
+    if (bufs) bufs.forEach(b => gl.deleteBuffer(b.buf));
+    bufs = buildBuffers();
   }
 
   function bind(b) {
@@ -143,8 +155,11 @@
   let ctx = null, layers = null;
   function initFallback() {
     ctx = canvas.getContext('2d');
+    buildLayers();
+  }
+  function buildLayers() {
     layers = names.map(k => {
-      const s = PIX[k], by = [[], [], [], [], []];
+      const s = SRC[k], by = [[], [], [], [], []];
       for (let i = 0; i < N * N; i++) by[+s[i]].push(i);
       return by;
     });
@@ -154,7 +169,7 @@
     const t = clamp(P - k, 0, 1);
     const A = layers[k], B = layers[k + 1];
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    const fly = S * dpr;
+    const fly = Sd;
     for (let lv = 1; lv <= 4; lv++) {
       ctx.fillStyle = COL[lv];
       const a = A[lv];
@@ -182,27 +197,55 @@
 
   /* ---------------- shared ---------------- */
   function draw(P) {
-    if (gl) drawGL(P); else draw2d(P);
+    if (gl) drawGL(P); else if (ctx) draw2d(P);   // neither while a lost WebGL context is being restored
     const idx = clamp(Math.round(P), 0, names.length - 1);
     if (idx !== lastLabel) { lastLabel = idx; cap.textContent = labels[idx]; }
   }
 
+  // the fine 224x224 set is only fetched for big frames (laptops/desktops) and only when WebGL can draw it
+  let hiState = 0;   // 0 = not requested, 1 = loading, 2 = loaded, 3 = failed
+  function loadHi() {
+    if (hiState) return;
+    hiState = 1;
+    const s = document.createElement('script');
+    s.src = 'pix-hi.js?v=3';
+    s.onload = () => { hiState = window.PIXH ? 2 : 3; resize(); onScroll(); };
+    s.onerror = () => { hiState = 3; };
+    document.head.appendChild(s);
+  }
+
   function resize() {
-    const frame = canvas.parentElement.getBoundingClientRect();
-    dpr = gl ? Math.min(2, window.devicePixelRatio || 1) : 1;
-    S = frame.width;
-    const m = Math.round(S * MARGIN);
-    const full = S + 2 * m;
-    canvas.style.width = canvas.style.height = full + 'px';
-    canvas.style.left = canvas.style.top = -m + 'px';
-    canvas.width = canvas.height = Math.round(full * dpr);
-    tile = S * dpr / N;
-    off = m * dpr;
+    const el = canvas.parentElement;
+    el.style.width = '';                                   // let CSS size the frame, then measure it
+    const natural = el.getBoundingClientRect().width;
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    const big = natural > 300;
+    if (gl && big) loadHi();
+    const want = (gl && big && hiState === 2) ? PIXH : PIX;
+    if (want !== SRC) {
+      setData(want);
+      if (gl) swapBuffers(); else if (ctx) buildLayers();
+    }
+    // make one tile an exact whole number of device pixels (even tiles instead of 4px/5px mixes),
+    // by nudging the frame size by at most 8%
+    let dev = natural * dpr;
+    const kf = dev / N, k = Math.round(kf);
+    if (k >= 2 && Math.abs(k / kf - 1) <= 0.08) {
+      dev = k * N;
+      el.style.width = (dev / dpr) + 'px';
+    } else dev = Math.round(dev);
+    Sd = dev; S = dev / dpr;
+    const md = Math.round(Sd * MARGIN);                    // canvas margin, in whole device pixels
+    canvas.width = canvas.height = Sd + 2 * md;
+    canvas.style.width = canvas.style.height = (canvas.width / dpr) + 'px';
+    canvas.style.left = canvas.style.top = (-md / dpr) + 'px';
+    tile = Sd / N;
+    off = md;
     if (gl) {
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.uniform1f(U.uTile, tile);
       gl.uniform1f(U.uOff, off);
-      gl.uniform1f(U.uFly, S * dpr);
+      gl.uniform1f(U.uFly, Sd);
       gl.uniform1f(U.uCanvas, canvas.width);
     }
     draw(cur);
