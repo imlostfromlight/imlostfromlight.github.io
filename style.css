@@ -12,7 +12,7 @@ canvas{image-rendering:pixelated}
 .pb.dim{box-shadow:0 -4px 0 0 var(--g3),0 4px 0 0 var(--g3),-4px 0 0 0 var(--g3),4px 0 0 0 var(--g3)}
 
 .btn{display:block;position:relative;padding:22px 26px;color:#fff;text-decoration:none;background:#000;
-  box-shadow:0 -4px 0 0 #fff,0 4px 0 0 #fff,-4px 0 0 0 #fff,4px 0 0 0 #fff;transition:transform .2s steps(3)}
+  box-shadow:0 -4px 0 0 #fff,0 4px 0 0 #fff,-4px 0 0 0 #fff,4px 0 0 0 #fff;transition:transform .14s ease-out}
 .btn:hover,.btn:focus-visible{background:#fff;color:#000;transform:translate(-6px,-6px);outline:none;
   box-shadow:0 -4px 0 0 #fff,0 4px 0 0 #fff,-4px 0 0 0 #fff,4px 0 0 0 #fff,10px 10px 0 0 #8a8a8a}
 .btn:active{transform:translate(0,0)}
@@ -22,7 +22,7 @@ canvas{image-rendering:pixelated}
 
 /* reveal */
 .rv{opacity:0;transform:translateY(24px)}
-.rv.in{animation:rv .55s steps(5) forwards}
+.rv.in{animation:rv .6s cubic-bezier(.22,.7,.2,1) forwards}
 @keyframes rv{to{opacity:1;transform:none}}
 
 /* ---------- landing ---------- */
@@ -71,7 +71,7 @@ canvas{image-rendering:pixelated}
 .texts h3{font-size:clamp(14px,1.8vw,20px);margin-bottom:14px}
 .texts p{color:var(--g1);max-width:30em;margin-bottom:16px}
 .chips{list-style:none;display:flex;flex-wrap:wrap;gap:16px 14px;margin:6px 0 30px}
-.chips li{font-family:'Press Start 2P',monospace;font-size:10px;padding:10px 12px;box-shadow:0 -3px 0 0 #fff,0 3px 0 0 #fff,-3px 0 0 0 #fff,3px 0 0 0 #fff;transition:transform .2s steps(2)}
+.chips li{font-family:'Press Start 2P',monospace;font-size:10px;padding:10px 12px;box-shadow:0 -3px 0 0 #fff,0 3px 0 0 #fff,-3px 0 0 0 #fff,3px 0 0 0 #fff;transition:transform .14s ease-out}
 .chips li:hover{background:#fff;color:#000;transform:translateY(-4px)}
 .scroll{font-family:'Press Start 2P',monospace;font-size:10px;color:var(--g2);margin-top:20px}
 .facts{list-style:none;margin-top:10px}
@@ -101,9 +101,9 @@ canvas{image-rendering:pixelated}
 .sub-h{font-size:13px !important;margin:52px 0 22px !important;color:var(--g2)}
 .stack{list-style:none;display:flex;flex-wrap:wrap;gap:20px 18px}
 .stack li{font-family:'Press Start 2P',monospace;font-size:10px;padding:12px 14px;background:#000;opacity:0;box-shadow:0 -3px 0 0 #fff,0 3px 0 0 #fff,-3px 0 0 0 #fff,3px 0 0 0 #fff;cursor:default}
-.stack.in li{animation:pop .5s steps(5) forwards;animation-delay:calc(var(--i)*70ms)}
+.stack.in li{animation:pop .55s cubic-bezier(.22,.8,.3,1) forwards;animation-delay:calc(var(--i)*70ms)}
 @keyframes pop{0%{opacity:0;transform:translateY(-34px)}60%{opacity:1;transform:translateY(5px)}100%{opacity:1;transform:none}}
-.stack li:hover{background:#fff;color:#000;animation:hop .4s steps(4);opacity:1}
+.stack li:hover{background:#fff;color:#000;animation:hop .35s ease-out;opacity:1}
 @keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 .wins{list-style:none;display:grid;gap:14px}
 .wins li{display:flex;gap:16px;align-items:baseline;color:var(--g1)}

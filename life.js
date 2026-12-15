@@ -1,17 +1,13 @@
-/* scroll-driven pixel morph: hero -> AITU -> NSPhM */
+/* scroll-driven pixel morph: hero -> AITU -> NSPhM
+   Rendered with WebGL (all ~10k tiles in one draw call, animated in the vertex shader).
+   Falls back to a 2D canvas if WebGL is not available. */
 (function () {
   const N = PIX.n;
   const LV = [0, 70, 140, 205, 255];
   const COL = LV.map(v => 'rgb(' + v + ',' + v + ',' + v + ')');
   const names = ['hero', 'aitu', 'school'];
   const labels = ['01 / ME', '02 / AITU - CYBERSECURITY DIPLOMA', '03 / NSPhM'];
-
-  // per image: tile indices grouped by gray level (level 0 = black = background, skipped)
-  const layers = names.map(k => {
-    const s = PIX[k], by = [[], [], [], [], []];
-    for (let i = 0; i < N * N; i++) by[+s[i]].push(i);
-    return by;
-  });
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // deterministic randomness so the swarm looks the same every visit
   let seed = 20260612;
@@ -27,30 +23,133 @@
 
   const canvas = document.getElementById('stage');
   const cap = document.getElementById('cap');
-  const ctx = canvas.getContext('2d');
   const secs = [...document.querySelectorAll('.texts section')];
   const MARGIN = 0.3;
   let S = 0, tile = 0, off = 0, dpr = 1;
-  let target = 0, cur = 0, raf = 0, lastLabel = -1;
+  let target = 0, cur = 0, raf = 0, lastLabel = -1, lastT = 0;
 
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
-  function resize() {
-    const frame = canvas.parentElement.getBoundingClientRect();
-    dpr = Math.min(2, window.devicePixelRatio || 1);
-    S = frame.width;
-    const m = Math.round(S * MARGIN);
-    const full = S + 2 * m;
-    canvas.style.width = canvas.style.height = full + 'px';
-    canvas.style.left = canvas.style.top = -m + 'px';
-    canvas.width = canvas.height = Math.round(full * dpr);
-    tile = S * dpr / N;
-    off = m * dpr;
-    draw(cur);
+  /* ---------------- WebGL renderer ---------------- */
+  const VS = [
+    'attribute vec4 a0;', // corner.xy, cell.xy
+    'attribute vec4 a1;', // delay, gray
+    'attribute vec4 a2;', // leave vec, arrive vec
+    'uniform float uT, uMode, uTile, uOff, uFly, uCanvas;',
+    'varying float vG;',
+    'float ease(float t){ if (t < .5) return 4.*t*t*t; float u = 2. - 2.*t; return 1. - u*u*u*.5; }',
+    'void main(){',
+    '  vec2 corner = a0.xy;',
+    '  vec2 base = uOff + a0.zw * uTile;',
+    '  float loc = clamp((uT - a1.x * .6) / .4, 0., 1.);',
+    '  bool leave = uMode < .5;',
+    '  bool dead = leave ? loc >= 1. : loc <= 0.;',
+    '  bool still = leave ? loc <= 0. : loc >= 1.;',
+    '  vec2 p;',
+    '  if (still) {',
+    '    vec2 lo = floor(base + .5), hi = floor(base + uTile + .5);',
+    '    p = lo + corner * (hi - lo);',
+    '  } else {',
+    '    float e = ease(loc);',
+    '    float sz = leave ? uTile * (1. - .6 * e) : uTile * (.4 + .6 * e);',
+    '    vec2 mv = leave ? a2.xy * uFly * e : a2.zw * uFly * (1. - e);',
+    '    vec2 pos = floor(base + (uTile - sz) * .5 + mv + .5);',
+    '    p = pos + corner * ceil(sz);',
+    '  }',
+    '  vec2 c = p / uCanvas * 2. - 1.;',
+    '  gl_Position = dead ? vec4(2., 2., 0., 1.) : vec4(c.x, -c.y, 0., 1.);',
+    '  vG = a1.y;',
+    '}'
+  ].join('\n');
+  const FS = 'precision mediump float; varying float vG; void main(){ gl_FragColor = vec4(vG, vG, vG, 1.); }';
+
+  const CORNERS = [0, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 1];
+  let gl = null, prog = null, bufs = null, U = null;
+
+  function buildBuffers() {
+    return names.map(k => {
+      const s = PIX[k];
+      let cnt = 0;
+      for (let i = 0; i < N * N; i++) if (s[i] !== '0') cnt++;
+      const data = new Float32Array(cnt * 6 * 12);
+      let o = 0;
+      for (let lv = 1; lv <= 4; lv++) {            // brighter tiles are drawn last (on top)
+        for (let i = 0; i < N * N; i++) {
+          if (+s[i] !== lv) continue;
+          const col = i % N, row = (i / N) | 0;
+          for (let v = 0; v < 6; v++) {
+            data[o++] = CORNERS[v * 2]; data[o++] = CORNERS[v * 2 + 1]; data[o++] = col; data[o++] = row;
+            data[o++] = D[i]; data[o++] = LV[lv] / 255; data[o++] = 0; data[o++] = 0;
+            data[o++] = OX[i]; data[o++] = OY[i]; data[o++] = IX[i]; data[o++] = IY[i];
+          }
+        }
+      }
+      const buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+      return { buf, count: cnt * 6 };
+    });
   }
 
-  function draw(P) {
+  function initGL() {
+    try {
+      const g = canvas.getContext('webgl', { antialias: false, alpha: true, premultipliedAlpha: true, depth: false, stencil: false })
+             || canvas.getContext('experimental-webgl');
+      if (!g) return false;
+      const sh = (type, src) => {
+        const s = g.createShader(type); g.shaderSource(s, src); g.compileShader(s);
+        if (!g.getShaderParameter(s, g.COMPILE_STATUS)) throw new Error(g.getShaderInfoLog(s));
+        return s;
+      };
+      const p = g.createProgram();
+      g.attachShader(p, sh(g.VERTEX_SHADER, VS));
+      g.attachShader(p, sh(g.FRAGMENT_SHADER, FS));
+      g.bindAttribLocation(p, 0, 'a0'); g.bindAttribLocation(p, 1, 'a1'); g.bindAttribLocation(p, 2, 'a2');
+      g.linkProgram(p);
+      if (!g.getProgramParameter(p, g.LINK_STATUS)) throw new Error(g.getProgramInfoLog(p));
+      g.useProgram(p);
+      gl = g; prog = p;
+      U = {};
+      ['uT', 'uMode', 'uTile', 'uOff', 'uFly', 'uCanvas'].forEach(n => { U[n] = g.getUniformLocation(p, n); });
+      g.enableVertexAttribArray(0); g.enableVertexAttribArray(1); g.enableVertexAttribArray(2);
+      g.clearColor(0, 0, 0, 0);
+      bufs = buildBuffers();
+      return true;
+    } catch (e) {
+      console.warn('WebGL unavailable, using 2D fallback:', e);
+      gl = null;
+      return false;
+    }
+  }
+
+  function bind(b) {
+    gl.bindBuffer(gl.ARRAY_BUFFER, b.buf);
+    gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 48, 0);
+    gl.vertexAttribPointer(1, 4, gl.FLOAT, false, 48, 16);
+    gl.vertexAttribPointer(2, 4, gl.FLOAT, false, 48, 32);
+  }
+
+  function drawGL(P) {
+    const k = clamp(Math.floor(P), 0, names.length - 2);
+    const t = clamp(P - k, 0, 1);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.uniform1f(U.uT, t);
+    if (t < 1) { bind(bufs[k]); gl.uniform1f(U.uMode, 0); gl.drawArrays(gl.TRIANGLES, 0, bufs[k].count); }
+    if (t > 0) { bind(bufs[k + 1]); gl.uniform1f(U.uMode, 1); gl.drawArrays(gl.TRIANGLES, 0, bufs[k + 1].count); }
+  }
+
+  /* ---------------- 2D fallback ---------------- */
+  let ctx = null, layers = null;
+  function initFallback() {
+    ctx = canvas.getContext('2d');
+    layers = names.map(k => {
+      const s = PIX[k], by = [[], [], [], [], []];
+      for (let i = 0; i < N * N; i++) by[+s[i]].push(i);
+      return by;
+    });
+  }
+  function draw2d(P) {
     const k = clamp(Math.floor(P), 0, names.length - 2);
     const t = clamp(P - k, 0, 1);
     const A = layers[k], B = layers[k + 1];
@@ -58,7 +157,6 @@
     const fly = S * dpr;
     for (let lv = 1; lv <= 4; lv++) {
       ctx.fillStyle = COL[lv];
-      // leaving tiles
       const a = A[lv];
       for (let j = 0; j < a.length; j++) {
         const i = a[j];
@@ -69,7 +167,6 @@
         const e = ease(loc), sz = tile * (1 - 0.6 * e);
         ctx.fillRect(Math.round(x + (tile - sz) / 2 + OX[i] * fly * e), Math.round(y + (tile - sz) / 2 + OY[i] * fly * e), Math.ceil(sz), Math.ceil(sz));
       }
-      // arriving tiles
       const b = B[lv];
       for (let j = 0; j < b.length; j++) {
         const i = b[j];
@@ -81,8 +178,34 @@
         ctx.fillRect(Math.round(x + (tile - sz) / 2 + IX[i] * fly * r), Math.round(y + (tile - sz) / 2 + IY[i] * fly * r), Math.ceil(sz), Math.ceil(sz));
       }
     }
+  }
+
+  /* ---------------- shared ---------------- */
+  function draw(P) {
+    if (gl) drawGL(P); else draw2d(P);
     const idx = clamp(Math.round(P), 0, names.length - 1);
     if (idx !== lastLabel) { lastLabel = idx; cap.textContent = labels[idx]; }
+  }
+
+  function resize() {
+    const frame = canvas.parentElement.getBoundingClientRect();
+    dpr = gl ? Math.min(2, window.devicePixelRatio || 1) : 1;
+    S = frame.width;
+    const m = Math.round(S * MARGIN);
+    const full = S + 2 * m;
+    canvas.style.width = canvas.style.height = full + 'px';
+    canvas.style.left = canvas.style.top = -m + 'px';
+    canvas.width = canvas.height = Math.round(full * dpr);
+    tile = S * dpr / N;
+    off = m * dpr;
+    if (gl) {
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.uniform1f(U.uTile, tile);
+      gl.uniform1f(U.uOff, off);
+      gl.uniform1f(U.uFly, S * dpr);
+      gl.uniform1f(U.uCanvas, canvas.width);
+    }
+    draw(cur);
   }
 
   function readTarget() {
@@ -95,20 +218,28 @@
     return P;
   }
 
-  function loop() {
+  // scroll only schedules a frame; layout is read and drawing happens once per frame
+  function loop(now) {
     raf = 0;
+    target = readTarget();
+    const dt = lastT ? Math.min(64, now - lastT) : 16;
+    lastT = now;
     const d = target - cur;
-    cur = Math.abs(d) < 0.0008 ? target : cur + d * 0.16;
+    cur = (reduce || Math.abs(d) < 0.0008) ? target : cur + d * (1 - Math.exp(-dt / 45));
     draw(cur);
-    if (cur !== target) raf = requestAnimationFrame(loop);
+    if (cur !== target) raf = requestAnimationFrame(loop); else lastT = 0;
   }
-  function onScroll() { target = readTarget(); if (!raf) raf = requestAnimationFrame(loop); }
+  function onScroll() { if (!raf) raf = requestAnimationFrame(loop); }
 
+  if (!initGL()) initFallback();
+  canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); gl = null; });
+  canvas.addEventListener('webglcontextrestored', () => { if (initGL()) resize(); });
+
+  let rt = 0;
   addEventListener('scroll', onScroll, { passive: true });
-  addEventListener('resize', () => { resize(); onScroll(); });
+  addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { resize(); onScroll(); }, 80); });
+  cur = target = readTarget();
   resize();
-  target = cur = readTarget();
-  draw(cur);
 
   /* programming block: terminal + pixel rain */
   const term = document.getElementById('term');
