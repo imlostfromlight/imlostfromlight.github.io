@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CV - Nadyrkhan Shyntemir</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  body{background:#000}
+  .bar{max-width:860px;margin:0 auto;padding:30px 24px 0;display:flex;justify-content:space-between;align-items:center;font-family:'Press Start 2P',monospace;font-size:10px}
+  .bar a,.bar button{color:#fff;background:none;border:0;font:inherit;text-decoration:none;cursor:pointer;padding:6px 8px}
+  .bar a:hover,.bar button:hover{background:#fff;color:#000}
+  .paper{max-width:860px;margin:26px auto 60px;background:#fff;color:#000;padding:54px 56px 60px}
+  .paper h1{font-size:clamp(18px,3.4vw,28px);margin-bottom:10px}
+  .paper .role{font-family:'Press Start 2P',monospace;font-size:10px;margin-bottom:26px;line-height:1.8}
+  .paper h2{font-size:12px;border-bottom:4px solid #000;padding-bottom:10px;margin:36px 0 18px}
+  .paper p,.paper li{color:#111}
+  .paper ul{list-style:none}
+  .paper li{margin-bottom:12px;padding-left:1.3em;position:relative}
+  .paper li:before{content:'';position:absolute;left:0;top:.42em;width:.48em;height:.48em;background:#000}
+  .paper .row b{font-weight:400;font-family:'Press Start 2P',monospace;font-size:10px;display:block;margin-bottom:4px}
+  .paper .when{color:#555}
+  .paper a{color:#000}
+  .contacts{display:flex;gap:10px 26px;flex-wrap:wrap}
+  @media(max-width:640px){.paper{padding:34px 22px 40px;margin:18px 12px 40px}}
+  @media print{
+    body{background:#fff}.bar{display:none}
+    .paper{margin:0;padding:0;max-width:none}
+    @page{margin:16mm}
+  }
+</style>
+</head>
+<body>
+<div class="bar"><a href="links.html">&lt; BACK</a><button onclick="window.print()">PRINT / SAVE PDF</button></div>
+<main class="paper">
+  <h1>Nadyrkhan Shyntemir</h1>
+  <p class="role">FDE / SWE / AI RESEARCHER<br>CYBERSECURITY GRADUATE / RESERVE ARMY OFFICER</p>
+  <div class="contacts">
+    <a href="https://github.com/imlostfromlight">github.com/imlostfromlight</a>
+    <a href="https://www.linkedin.com/in/shyntemir-nadyrkhan-625908253">LinkedIn</a>
+    <a href="https://t.me/ImShanti">Telegram @ImShanti</a>
+  </div>
+
+  <h2>Experience</h2>
+  <ul>
+    <li class="row"><b>Full Stack Engineer - truemasters.kz</b><span class="when">Full-time, Jun 2026 - present</span></li>
+    <li class="row"><b>Forward Deployed Engineer - self-employed</b><span class="when">Dec 2024 - present</span></li>
+    <li class="row"><b>Full Stack Engineer - Oysyn</b><span class="when">Part-time, Dec 2023 - Dec 2024, Astana</span></li>
+  </ul>
+  <p>4+ years of corporate software development. Member of the school olympiad programming team.</p>
+
+  <h2>Education</h2>
+  <ul>
+    <li class="row"><b>AITU - Astana IT University</b><span class="when">Diploma in Cybersecurity</span></li>
+    <li class="row"><b>NSPhM</b><span class="when">School</span></li>
+  </ul>
+
+  <h2>Hackathons</h2>
+  <ul>
+    <li>AIESEC 2026 - 1st place (Polka.ai)</li>
+    <li>Decentrathon 2025 - 2nd place</li>
+    <li>GameDev vs GovTech Hackathon (Terricon Valley), 2022 - 1st place</li>
+    <li>SU Game Jam 2021, Satpayev University - Best Junior Team</li>
+  </ul>
+
+  <h2>Selected projects</h2>
+  <ul>
+    <li><a href="https://github.com/imlostfromlight/polka_ai">Polka.ai</a> - ML for retail: product placement per store and sales forecasting, AIESEC 2026 winner</li>
+    <li><a href="https://github.com/imlostfromlight/onecontract">OneContract</a> - e-signature and contracts platform (Django, ECP / SIGEX, SMS OTP, AI summaries)</li>
+    <li><a href="https://github.com/imlostfromlight/Deepfake-image-detector">Deepfake Image Detector</a></li>
+    <li><a href="https://github.com/imlostfromlight/ARP_Guard">ARP Guard</a> - ARP spoofing detection</li>
+    <li><a href="https://github.com/imlostfromlight/Detection-of-malicious-QR-codes">Malicious QR code detection</a></li>
+  </ul>
+
+  <h2>Skills</h2>
+  <p>Python, Django, REST APIs, JavaScript, TypeScript, HTML/CSS, Dart, SQL, AI / ML, LLM apps, pentesting, Git.</p>
+
+  <h2>Other</h2>
+  <p>Reserve army officer. Football 10+ years, martial arts 5 years. Film producer, actor, singer.</p>
+</main>
+</body>
+</html>
