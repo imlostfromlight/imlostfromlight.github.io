@@ -1,55 +1,63 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-title="t_life">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>My life - Nadyrkhan Shyntemir</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Handjet:wght@500&family=Montserrat:wght@500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="para.css?v=2">
+<script>try{if((new URLSearchParams(location.search).get('style')||localStorage.getItem('style'))==='parallax')document.documentElement.classList.add('para-on')}catch(e){}</script>
 </head>
 <body>
 
 <header class="nav">
-  <a class="keep" href="index.html">&lt; MENU</a>
+  <a class="keep" href="index.html" data-i18n="menu">&lt; MENU</a>
+  <div class="seg styleseg">
+    <button type="button" data-style="pixel" data-i18n="st_pixel">PIXEL</button>
+    <button type="button" data-style="parallax" data-i18n="st_para">PARALLAX</button>
+  </div>
   <nav>
-    <a href="#edu">EDU</a>
-    <a href="#code">CODE</a>
-    <a href="#hobbies">HOBBIES</a>
-    <a class="keep" href="#blog">BLOG</a>
+    <a href="#edu" data-anchor="edu" data-i18n="nav_edu">EDU</a>
+    <a href="#code" data-i18n="nav_code">CODE</a>
+    <a href="#hobbies" data-i18n="nav_hob">HOBBIES</a>
+    <a class="keep" href="#blog" data-i18n="nav_blog">BLOG</a>
   </nav>
+  <div class="seg langseg"></div>
 </header>
 
 <div class="story">
   <div class="texts">
 
     <section id="hero">
-      <p class="tag">HELLO, WORLD<span class="blink">_</span></p>
+      <p class="tag"><span data-i18n="hello">HELLO, WORLD</span><span class="blink">_</span></p>
       <h1>Nadyrkhan<br>Shyntemir</h1>
       <ul class="chips">
         <li>FDE</li>
         <li>SWE</li>
-        <li>AI RESEARCHER</li>
-        <li>CYBERSECURITY DIPLOMA</li>
-        <li>RESERVE ARMY OFFICER</li>
+        <li data-i18n="chip_ai">AI RESEARCHER</li>
+        <li data-i18n="chip_cyber">CYBERSECURITY DIPLOMA</li>
+        <li data-i18n="chip_army">RESERVE ARMY OFFICER</li>
       </ul>
-      <p>I build software, deploy it next to real customers and research AI. Cybersecurity graduate. Officer of the reserve. Hackathon winner.</p>
-      <p class="scroll">SCROLL <span class="blink">v</span></p>
+      <p class="from" data-i18n="from">From Almaty, Kazakhstan. 20 years old, born in 2006.</p>
+      <p data-i18n="hero_p">I build software, deploy it next to real customers and research AI. Cybersecurity graduate. Officer of the reserve. Hackathon winner.</p>
+      <p class="scroll"><span data-i18n="scroll">SCROLL</span> <span class="blink">v</span></p>
     </section>
 
     <section id="edu">
-      <p class="tag">// 01 EDUCATION</p>
+      <p class="tag" data-i18n="edu_tag">// 01 EDUCATION</p>
       <h2>AITU</h2>
-      <h3>Cybersecurity</h3>
-      <p>Astana IT University. Graduated with a diploma in Cybersecurity.</p>
+      <h3 data-i18n="cyber">Cybersecurity</h3>
+      <p data-i18n="edu_p">Astana IT University. Graduated with a diploma in Cybersecurity.</p>
     </section>
 
     <section id="school">
-      <p class="tag">// 02 EDUCATION</p>
-      <h2 style="text-transform:none">NSPhM</h2>
-      <h3>School</h3>
-      <p>Where it started. School years and the olympiad programming team.</p>
+      <p class="tag" data-i18n="sch_tag">// 02 EDUCATION</p>
+      <h2 style="text-transform:none" data-i18n="sch_name">NSPhM</h2>
+      <h3 data-i18n="school">School</h3>
+      <p data-i18n="sch_p">Where it started. School years and the olympiad programming team.</p>
     </section>
 
   </div>
@@ -60,29 +68,97 @@
   </div>
 </div>
 
-<section class="block" id="code">
+<div class="para" id="para">
+  <section class="scene s-almaty" id="p-hero"><div class="pstage">
+    <div class="ly sun" data-lift="-22" data-x="10"></div>
+    <img class="ly" data-src="para/clouds.svg?v=1" data-lift="12" data-s="-14" data-x="20" alt="">
+    <img class="ly" data-src="para/alatau_dusk.svg?v=1" data-z="0.2" data-x="26" alt="">
+    <img class="ly" data-src="para/foothills.svg?v=1" data-z="0.32" data-lift="-8" data-x="40" alt="">
+    <img class="ly kok" data-src="para/koktobe.svg?v=1" data-z="0.52" data-lift="-13" data-x="54" alt="">
+    <img class="ly" data-src="para/city_dusk.svg?v=1" data-z="0.7" data-lift="-24" data-x="70" alt="">
+    <div class="ly front" data-z=".12" data-lift="-9" data-x="56"><img class="who" data-src="para/me_hero.webp?v=1" alt="Illustration of Shyntemir by a railing with Almaty behind"><div class="rail"></div></div>
+    <img class="ly near-l" data-src="para/pine_l.svg?v=3" data-z="1" data-s="-26" data-lift="-22" data-x="80" alt="">
+    <div class="cwrap"><div class="card">
+      <p class="tag" data-i18n="hello">HELLO, WORLD</p>
+      <h1>Nadyrkhan<br>Shyntemir</h1>
+      <p class="from" data-i18n="from">From Almaty, Kazakhstan. 20 years old, born in 2006.</p>
+      <ul class="chips">
+        <li>FDE</li>
+        <li>SWE</li>
+        <li data-i18n="chip_ai">AI RESEARCHER</li>
+        <li data-i18n="chip_cyber">CYBERSECURITY DIPLOMA</li>
+        <li data-i18n="chip_army">RESERVE ARMY OFFICER</li>
+      </ul>
+      <p data-i18n="hero_p">I build software.</p>
+      <p class="scroll"><span data-i18n="scroll">SCROLL</span> <span class="blink">v</span></p>
+    </div></div>
+  </div></section>
+  <section class="scene s-astana" id="p-edu"><div class="pstage">
+    <img class="ly" data-src="para/clouds.svg?v=1" data-y="-12" data-s="-16" data-x="20" alt="">
+    <img class="ly" data-src="para/astana_far.svg?v=2" data-y="9" data-z="0.1" data-x="24" alt="">
+    <img class="ly expo" data-src="para/expo.svg?v=1" data-y="22" data-z="0.18" data-x="40" alt="">
+    <img class="ly" data-src="para/plaza.svg?v=1" data-y="11" data-z="0.34" data-x="58" alt="">
+    <img class="float" data-src="para/cap.svg?v=1" alt="" style="left:46%;top:16%;animation-delay:-0s">
+    <img class="float" data-src="para/cap.svg?v=1" alt="" style="left:60%;top:30%;animation-delay:-1.7s">
+    <img class="float" data-src="para/cap.svg?v=1" alt="" style="left:40%;top:38%;animation-delay:-3.1s">
+    <img class="ly bigcap" data-src="para/cap.svg?v=1" data-lift="62" data-y="20" data-s="-14" data-z="0.5" data-x="80" alt="" style="left:68%;top:74%">
+    <img class="ly bigcap" data-src="para/cap.svg?v=1" data-lift="40" data-y="14" data-s="10" data-x="44" alt="" style="left:52%;top:52%">
+    <div class="ly front" data-y="11" data-z=".1" data-x="56"><img class="who" data-src="para/me_aitu.svg?v=7" alt="Shyntemir in AITU graduation gown and cap, EXPO sphere and Baiterek behind"></div>
+    <div class="cwrap"><div class="card">
+      <p class="tag" data-i18n="edu_tag">// 01 EDUCATION</p>
+      <h2>AITU</h2>
+      <h3 data-i18n="cyber">Cybersecurity</h3>
+      <p data-i18n="edu_p">Astana IT University.</p>
+    </div></div>
+  </div></section>
+  <section class="scene s-school" id="p-school"><div class="pstage">
+    <img class="ly" data-src="para/clouds_day.svg?v=1" data-y="-12" data-s="-16" data-x="20" alt="">
+    <img class="ly" data-src="para/alatau_day.svg?v=1" data-y="10" data-z="0.14" data-x="24" alt="">
+    <img class="ly bld" data-src="para/school.svg?v=2" data-y="24" data-z="0.18" data-x="38" alt="">
+    <div class="ground"></div>
+    <img class="ly trees" data-src="para/autumn.svg?v=1" data-y="18" data-z="0.55" data-x="60" alt="">
+    <img class="leaf" data-src="para/leaf.svg?v=1" alt="" style="left:8%;animation-delay:-0s;animation-duration:11s">
+    <img class="leaf" data-src="para/leaf.svg?v=1" alt="" style="left:22%;animation-delay:-4s;animation-duration:13s">
+    <img class="leaf" data-src="para/leaf.svg?v=1" alt="" style="left:37%;animation-delay:-8s;animation-duration:10s">
+    <img class="leaf" data-src="para/leaf.svg?v=1" alt="" style="left:55%;animation-delay:-2s;animation-duration:14s">
+    <img class="leaf" data-src="para/leaf.svg?v=1" alt="" style="left:68%;animation-delay:-6s;animation-duration:12s">
+    <img class="leaf" data-src="para/leaf.svg?v=1" alt="" style="left:80%;animation-delay:-10s;animation-duration:11s">
+    <img class="leaf" data-src="para/leaf.svg?v=1" alt="" style="left:93%;animation-delay:-3s;animation-duration:13s">
+    <img class="leaf" data-src="para/leaf.svg?v=1" alt="" style="left:47%;animation-delay:-11s;animation-duration:15s">
+    <div class="ly front" data-y="11" data-z=".1" data-x="56"><img class="who" data-src="para/me_school.svg?v=8" alt="Shyntemir in NSPhM school uniform with a graduate sash, the school behind"></div>
+    <img class="ly top-l" data-src="para/branch_l.svg?v=3" data-z="0.6" data-s="-22" data-lift="16" data-x="64" alt="">
+    <div class="cwrap"><div class="card">
+      <p class="tag" data-i18n="sch_tag">// 02 EDUCATION</p>
+      <h2 data-i18n="sch_name">NSPhM</h2>
+      <h3 data-i18n="school">School</h3>
+      <p data-i18n="sch_p">Where it started.</p>
+    </div></div>
+  </div></section>
+</div>
+
+<section class="block" id="code" data-scenery="night">
   <canvas id="rain"></canvas>
-  <h2>Programming<br>&amp; experience</h2>
+  <h2 data-i18n="code_h">Programming<br>&amp; experience</h2>
 
   <div class="code-grid">
     <div>
       <div class="pb term"><span class="bar">TERMINAL.EXE</span><div id="term"></div></div>
       <div class="nums">
-        <div class="pb num rv"><b data-count="4" data-suffix="+">4+</b><span>years of corporate development</span></div>
-        <div class="pb num rv"><b>OLYMPIAD</b><span>school programming team</span></div>
+        <div class="pb num rv"><b data-count="4" data-suffix="+">4+</b><span data-i18n="num_years">years of corporate development</span></div>
+        <div class="pb num rv"><b data-i18n="olymp">OLYMPIAD</b><span data-i18n="olymp_s">school programming team</span></div>
       </div>
     </div>
 
     <div>
       <ul class="timeline">
-        <li class="now rv"><span class="d">JUN 2026 - NOW</span><b>Full Stack Engineer</b><br><span class="m">truemasters.kz, full-time</span></li>
-        <li class="now rv"><span class="d">DEC 2024 - NOW</span><b>FDE</b><br><span class="m">self-employed</span></li>
-        <li class="rv"><span class="d">DEC 2023 - DEC 2024</span><b>Full Stack Engineer</b><br><span class="m">Oysyn, part-time, Astana</span></li>
+        <li class="now rv"><span class="d" data-i18n="d_job1">JUN 2026 - NOW</span><b>Full Stack Engineer</b><br><span class="m" data-i18n="m_job1">truemasters.kz, full-time</span></li>
+        <li class="now rv"><span class="d" data-i18n="d_job2">DEC 2024 - NOW</span><b>FDE</b><br><span class="m" data-i18n="m_job2">self-employed</span></li>
+        <li class="rv"><span class="d" data-i18n="d_job3">DEC 2023 - DEC 2024</span><b>Full Stack Engineer</b><br><span class="m" data-i18n="m_job3">Oysyn, part-time, Astana</span></li>
       </ul>
     </div>
   </div>
 
-  <h3 class="sub-h">STACK</h3>
+  <h3 class="sub-h" data-i18n="stack">STACK</h3>
   <ul class="stack">
     <li style="--i:0">PYTHON</li>
     <li style="--i:1">DJANGO</li>
@@ -98,39 +174,39 @@
     <li style="--i:11">GIT</li>
   </ul>
 
-  <h3 class="sub-h">WINS</h3>
+  <h3 class="sub-h" data-i18n="wins">WINS</h3>
   <ul class="wins rv">
-    <li><span class="r">1ST</span>AIESEC 2026 - Polka.ai</li>
-    <li><span class="r s">2ND</span>Decentrathon 2025</li>
-    <li><span class="r">1ST</span>GameDev vs GovTech 2022 (Terricon Valley)</li>
-    <li><span class="r s">WIN</span>SU Game Jam 2021 - Best Junior Team</li>
+    <li><span class="r" data-i18n="r1">1ST</span>AIESEC 2026 - Polka.ai</li>
+    <li><span class="r s" data-i18n="r2">2ND</span>Decentrathon 2025</li>
+    <li><span class="r" data-i18n="r1">1ST</span>GameDev vs GovTech 2022 (Terricon Valley)</li>
+    <li><span class="r s" data-i18n="rw">WIN</span><span data-i18n="w_su">SU Game Jam 2021 - Best Junior Team</span></li>
   </ul>
 </section>
 
-<section class="block" id="hobbies">
-  <h2>Hobbies</h2>
+<section class="block" id="hobbies" data-scenery="gold">
+  <h2 data-i18n="hob_h">Hobbies</h2>
   <div class="hob">
     <div class="hobcol">
-      <h3>SPORT</h3>
+      <h3 data-i18n="sport">SPORT</h3>
       <div class="tiles">
-        <div class="pb tile rv"><b>10+</b><span class="t">YEARS</span><span class="d">Football</span></div>
-        <div class="pb tile rv"><b>5</b><span class="t">YEARS</span><span class="d">Martial arts</span></div>
+        <div class="pb tile rv"><b>10+</b><span class="t" data-i18n="years10">YEARS</span><span class="d" data-i18n="football">Football</span></div>
+        <div class="pb tile rv"><b>5</b><span class="t" data-i18n="years10">YEARS</span><span class="d" data-i18n="martial">Martial arts</span></div>
       </div>
     </div>
     <div class="hobcol">
-      <h3>CREATIVE</h3>
+      <h3 data-i18n="creative">CREATIVE</h3>
       <div class="tiles">
-        <div class="pb tile rv"><span class="t rec">PRODUCER</span><span class="d">Filming movies</span></div>
-        <div class="pb tile rv"><span class="t">ACTING</span><span class="d">On stage and on camera</span></div>
-        <div class="pb tile rv"><span class="t">SINGING</span><span class="d">La la la<span class="blink">_</span></span></div>
+        <div class="pb tile rv"><span class="t rec" data-i18n="producer">PRODUCER</span><span class="d" data-i18n="producer_s">Filming movies</span></div>
+        <div class="pb tile rv"><span class="t" data-i18n="acting">ACTING</span><span class="d" data-i18n="acting_s">On stage and on camera</span></div>
+        <div class="pb tile rv"><span class="t" data-i18n="singing">SINGING</span><span class="d"><span data-i18n="lala">La la la</span><span class="blink">_</span></span></div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="block blog" id="blog">
-  <h2>My blog</h2>
-  <p>Everything I post lives here. Find me where you like.</p>
+<section class="block blog" id="blog" data-scenery="dusk">
+  <h2 data-i18n="blog_h">My blog</h2>
+  <p data-i18n="blog_p">Everything I post lives here. Find me where you like.</p>
   <div class="soc">
     <a class="btn pb" href="https://t.me/ImShanti"><b>TELEGRAM</b><span>@ImShanti</span></a>
     <a class="btn pb" href="https://www.linkedin.com/in/shyntemir-nadyrkhan-625908253"><b>LINKEDIN</b><span>in/shyntemir-nadyrkhan</span></a>
@@ -138,10 +214,12 @@
   </div>
 </section>
 
-<footer class="foot"><span>NADYRKHAN SHYNTEMIR 2026</span><a href="links.html">LINKS</a><a href="cv.html">CV</a></footer>
+<footer class="foot"><span>NADYRKHAN SHYNTEMIR 2026</span><a href="links.html" data-i18n="f_links">LINKS</a><a href="cv.html">CV</a></footer>
 
+<script src="i18n.js?v=1"></script>
 <script src="pix-data.js?v=2"></script>
-<script src="px.js?v=2"></script>
-<script src="life.js?v=3"></script>
+<script src="px.js?v=3"></script>
+<script src="life.js?v=4"></script>
+<script src="para.js?v=2"></script>
 </body>
 </html>

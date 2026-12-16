@@ -94,10 +94,12 @@
   /* typewriter */
   window.typeLines = function (el, lines, speed) {
     speed = speed || 34;
+    const run = el._run = (el._run || 0) + 1;   // a new call cancels the previous one
     if (reduce) { el.innerHTML = lines.map(l => l.html).join('<br>'); return; }
     let li = 0, ci = 0, out = '';
     const cur = '<span class="cur"></span>';
     (function tick() {
+      if (el._run !== run) return;
       if (li >= lines.length) { el.innerHTML = out + cur; return; }
       const L = lines[li];
       if (ci === 0 && L.instant) { out += L.html + '<br>'; li++; return setTimeout(tick, 220); }

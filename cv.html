@@ -1,13 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-title="t_cv">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CV - Nadyrkhan Shyntemir</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Handjet:wght@500&family=Montserrat:wght@500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="para.css?v=2">
+<script>try{if((new URLSearchParams(location.search).get('style')||localStorage.getItem('style'))==='parallax')document.documentElement.classList.add('para-on')}catch(e){}</script>
 <style>
   body{background:#000}
   .bar{max-width:860px;margin:0 auto;padding:30px 24px 0;display:flex;justify-content:space-between;align-items:center;font-family:'Press Start 2P',monospace;font-size:10px}
@@ -26,6 +28,7 @@
   .paper a{color:#000}
   .contacts{display:flex;gap:10px 26px;flex-wrap:wrap}
   @media(max-width:640px){.paper{padding:34px 22px 40px;margin:18px 12px 40px}}
+  @media(max-width:640px){.bar{font-size:8px;padding:20px 12px 0;gap:8px}.bar a{white-space:nowrap}}
   @media print{
     body{background:#fff}.bar{display:none}
     .paper{margin:0;padding:0;max-width:none}
@@ -33,53 +36,56 @@
   }
 </style>
 </head>
-<body>
-<div class="bar"><a href="links.html">&lt; BACK</a><button onclick="window.print()">PRINT / SAVE PDF</button></div>
+<body data-scenery="day">
+<div class="bar"><a href="links.html" data-i18n="back">&lt; BACK</a><div class="tools"><div class="seg styleseg"><button type="button" data-style="pixel" data-i18n="st_pixel">PIXEL</button><button type="button" data-style="parallax" data-i18n="st_para">PARALLAX</button></div><div class="seg langseg"></div></div><button onclick="window.print()" data-i18n="print">PRINT / SAVE PDF</button></div>
 <main class="paper">
   <h1>Nadyrkhan Shyntemir</h1>
-  <p class="role">FDE / SWE / AI RESEARCHER<br>CYBERSECURITY GRADUATE / RESERVE ARMY OFFICER</p>
+  <p class="role" data-i18n="cv_role">FDE / SWE / AI RESEARCHER<br>CYBERSECURITY GRADUATE / RESERVE ARMY OFFICER</p>
+  <p data-i18n="cv_where" style="margin-bottom:14px">Almaty, Kazakhstan &middot; born 2006 (20 y.o.)</p>
   <div class="contacts">
     <a href="https://github.com/imlostfromlight">github.com/imlostfromlight</a>
     <a href="https://www.linkedin.com/in/shyntemir-nadyrkhan-625908253">LinkedIn</a>
     <a href="https://t.me/ImShanti">Telegram @ImShanti</a>
   </div>
 
-  <h2>Experience</h2>
+  <h2 data-i18n="cv_exp">Experience</h2>
   <ul>
-    <li class="row"><b>Full Stack Engineer - truemasters.kz</b><span class="when">Full-time, Jun 2026 - present</span></li>
-    <li class="row"><b>Forward Deployed Engineer - self-employed</b><span class="when">Dec 2024 - present</span></li>
-    <li class="row"><b>Full Stack Engineer - Oysyn</b><span class="when">Part-time, Dec 2023 - Dec 2024, Astana</span></li>
+    <li class="row"><b>Full Stack Engineer - truemasters.kz</b><span class="when" data-i18n="cv_w1">Full-time, Jun 2026 - present</span></li>
+    <li class="row"><b data-i18n="cv_j2">Forward Deployed Engineer - self-employed</b><span class="when" data-i18n="cv_w2">Dec 2024 - present</span></li>
+    <li class="row"><b>Full Stack Engineer - Oysyn</b><span class="when" data-i18n="cv_w3">Part-time, Dec 2023 - Dec 2024, Astana</span></li>
   </ul>
-  <p>4+ years of corporate software development. Member of the school olympiad programming team.</p>
+  <p data-i18n="cv_sum">4+ years of corporate software development. Member of the school olympiad programming team.</p>
 
-  <h2>Education</h2>
+  <h2 data-i18n="cv_edu">Education</h2>
   <ul>
-    <li class="row"><b>AITU - Astana IT University</b><span class="when">Diploma in Cybersecurity</span></li>
-    <li class="row"><b>NSPhM</b><span class="when">School</span></li>
-  </ul>
-
-  <h2>Hackathons</h2>
-  <ul>
-    <li>AIESEC 2026 - 1st place (Polka.ai)</li>
-    <li>Decentrathon 2025 - 2nd place</li>
-    <li>GameDev vs GovTech Hackathon (Terricon Valley), 2022 - 1st place</li>
-    <li>SU Game Jam 2021, Satpayev University - Best Junior Team</li>
+    <li class="row"><b>AITU - Astana IT University</b><span class="when" data-i18n="cv_aitu">Diploma in Cybersecurity</span></li>
+    <li class="row"><b data-i18n="sch_name">NSPhM</b><span class="when" data-i18n="school">School</span></li>
   </ul>
 
-  <h2>Selected projects</h2>
+  <h2 data-i18n="cv_hack">Hackathons</h2>
   <ul>
-    <li><a href="https://github.com/imlostfromlight/polka_ai">Polka.ai</a> - ML for retail: product placement per store and sales forecasting, AIESEC 2026 winner</li>
-    <li><a href="https://github.com/imlostfromlight/onecontract">OneContract</a> - e-signature and contracts platform (Django, ECP / SIGEX, SMS OTP, AI summaries)</li>
-    <li><a href="https://github.com/imlostfromlight/Deepfake-image-detector">Deepfake Image Detector</a></li>
-    <li><a href="https://github.com/imlostfromlight/ARP_Guard">ARP Guard</a> - ARP spoofing detection</li>
-    <li><a href="https://github.com/imlostfromlight/Detection-of-malicious-QR-codes">Malicious QR code detection</a></li>
+    <li data-i18n="cv_h1">AIESEC 2026 - 1st place (Polka.ai)</li>
+    <li data-i18n="cv_h2">Decentrathon 2025 - 2nd place</li>
+    <li data-i18n="cv_h3">GameDev vs GovTech Hackathon (Terricon Valley), 2022 - 1st place</li>
+    <li data-i18n="cv_h4">SU Game Jam 2021, Satpayev University - Best Junior Team</li>
   </ul>
 
-  <h2>Skills</h2>
-  <p>Python, Django, REST APIs, JavaScript, TypeScript, HTML/CSS, Dart, SQL, AI / ML, LLM apps, pentesting, Git.</p>
+  <h2 data-i18n="cv_proj">Selected projects</h2>
+  <ul>
+    <li><a href="https://github.com/imlostfromlight/polka_ai">Polka.ai</a> - <span data-i18n="p_polka">ML for retail: product placement per store and sales forecasting, AIESEC 2026 winner</span></li>
+    <li><a href="https://github.com/imlostfromlight/onecontract">OneContract</a> - <span data-i18n="p_one">e-signature and contracts platform (Django, ECP / SIGEX, SMS OTP, AI summaries)</span></li>
+    <li><a href="https://github.com/imlostfromlight/Deepfake-image-detector" data-i18n="p_deep">Deepfake Image Detector</a></li>
+    <li><a href="https://github.com/imlostfromlight/ARP_Guard">ARP Guard</a> - <span data-i18n="p_arp">ARP spoofing detection</span></li>
+    <li><a href="https://github.com/imlostfromlight/Detection-of-malicious-QR-codes" data-i18n="p_qr">Malicious QR code detection</a></li>
+  </ul>
 
-  <h2>Other</h2>
-  <p>Reserve army officer. Football 10+ years, martial arts 5 years. Film producer, actor, singer.</p>
+  <h2 data-i18n="cv_skills">Skills</h2>
+  <p data-i18n="cv_skills_p">Python, Django, REST APIs, JavaScript, TypeScript, HTML/CSS, Dart, SQL, AI / ML, LLM apps, pentesting, Git.</p>
+
+  <h2 data-i18n="cv_other">Other</h2>
+  <p data-i18n="cv_other_p">Reserve army officer. Football 10+ years, martial arts 5 years. Film producer, actor, singer.</p>
 </main>
+<script src="i18n.js?v=1"></script>
+<script src="para.js?v=2"></script>
 </body>
 </html>

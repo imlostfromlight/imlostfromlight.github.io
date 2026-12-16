@@ -1,0 +1,223 @@
+/* parallax style: the whole site painted as layered scenes of Almaty, Astana and NSPhM */
+.para,.scenery{display:none}
+html.para-on .para{display:block}
+html.para-on .story{display:none}
+
+/* ---------- the three big scenes ---------- */
+.scene{position:relative;height:240vh;scroll-margin-top:0}
+.pstage{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;isolation:isolate}
+.s-almaty .pstage{background:linear-gradient(180deg,#27265f 0%,#5f52a0 26%,#d9809f 50%,#ffba8a 66%,#ffdca8 100%)}
+.s-astana .pstage{background:linear-gradient(180deg,#0e1a48 0%,#2c3c8e 34%,#7560b8 56%,#e58cb2 72%,#ffc39a 82%)}
+.s-school .pstage{background:linear-gradient(180deg,#4a92d6 0%,#86c0ec 38%,#d3ebfb 66%,#fdf1da 100%)}
+
+.ly{position:absolute;left:-44px;top:0;width:calc(100% + 88px);height:100%;object-fit:cover;object-position:50% 100%;pointer-events:none;user-select:none;transform-origin:50% 100%}
+.live .ly{will-change:transform}
+.sun,.moon{left:58%;top:24%;width:30vh;height:30vh;border-radius:50%;transform-origin:50% 50%}
+.sun{background:radial-gradient(circle,#fff7da 0 30%,rgba(255,226,166,.6) 38%,rgba(255,200,150,0) 70%)}
+.moon{top:12%;left:66%;background:radial-gradient(circle,#f4f6ff 0 24%,rgba(190,205,255,.35) 32%,rgba(170,190,255,0) 68%)}
+.kok{left:calc(46% - 88dvh * 405 / 900);top:auto;bottom:0;width:auto;height:88%}
+.expo{left:calc(50% - 86dvh * 450 / 800);top:auto;bottom:0;width:auto;height:86%}
+.bld{top:auto;bottom:0;height:72%}
+.trees{object-fit:cover}
+
+/* things closest to the camera: they grow and leave the frame fastest */
+.near-l,.near-r{top:auto;bottom:-6vh;width:auto;height:62vh}
+.near-l{left:-4vw;transform-origin:0 100%}
+.near-r{left:auto;right:-4vw;transform-origin:100% 100%}
+.top-l,.top-r{top:2vh;width:auto;height:36vh;transform-origin:0 0}
+.top-l{left:-3vw}
+.top-r{left:auto;right:-3vw;transform-origin:100% 0}
+.bigcap{width:clamp(110px,15vw,240px);height:auto;left:auto;top:auto;transform-origin:50% 50%;filter:drop-shadow(0 14px 22px rgba(8,8,40,.45))}
+
+/* the person (and the Kok-Tobe railing) move together */
+.front{left:0;width:100%;--ph:86dvh;--pb:0px;transform-origin:82% 100%}
+.who{position:absolute;bottom:var(--pb);height:var(--ph);width:auto;right:3vw}
+.s-astana .front{--ph:86dvh}
+.s-astana .who{right:9vw}
+.s-school .who{right:4vw}
+.rail{position:absolute;left:-80px;right:-80px;bottom:0;height:calc(var(--pb) + var(--ph) * .208)}
+.rail:before{content:'';position:absolute;left:0;right:0;top:0;height:14px;border-radius:7px;background:linear-gradient(#f4f1fb,#a9a2c9 55%,#5d5680);box-shadow:0 0 0 2px #1c1838}
+.rail:after{content:'';position:absolute;left:0;right:0;top:14px;bottom:0;
+  background:
+    repeating-linear-gradient(90deg,transparent 0 46px,#2a2450 46px 48px,#8f88b4 48px 56px,#2a2450 56px 58px,transparent 58px 92px) 0 0/100% 62% no-repeat,
+    linear-gradient(#4b4374,#2a2450) 0 100%/100% 38% no-repeat,
+    linear-gradient(rgba(40,34,80,.55),rgba(30,25,62,.9))}
+
+/* text cards */
+.cwrap{position:absolute;inset:52px 0 0 0;display:flex;align-items:center;padding-left:5vw;pointer-events:none}
+.card{pointer-events:auto;width:clamp(300px,34vw,500px);max-height:100%;overflow:auto;padding:28px 30px;border-radius:22px;background:rgba(18,15,46,.76);border:1px solid rgba(255,255,255,.22);box-shadow:0 22px 60px rgba(14,10,40,.35);font-family:'Montserrat',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:16px;line-height:1.55;font-weight:500;color:#eef0ff}
+.card h1,.card h2,.card h3{font-family:'Montserrat',system-ui,sans-serif;font-weight:800;text-transform:none;line-height:1.1;color:#fff}
+.card h1{font-size:clamp(28px,3.6vw,52px);margin-bottom:14px}
+.card h2{font-size:clamp(34px,4.6vw,66px);margin-bottom:6px}
+.card h3{font-size:clamp(18px,1.8vw,24px);margin-bottom:14px;color:#ffd9a0;font-weight:500}
+.card .tag{font-size:12px;font-weight:800;letter-spacing:.2em;color:#ffb98c;margin-bottom:12px}
+.card .from{color:#ffd9a0 !important;font-weight:800;margin-bottom:14px}
+.card .chips{gap:8px;margin:0 0 14px}
+.card .chips li{font-family:inherit;font-size:11px;font-weight:800;letter-spacing:.04em;padding:6px 10px;border-radius:99px;background:rgba(255,255,255,.14);box-shadow:none}
+.card .chips li:hover{background:#fff;color:#181240;transform:none}
+.card .scroll{font-family:inherit;font-size:11px;font-weight:800;letter-spacing:.2em;color:#b9bbe6;margin-top:14px}
+
+/* floating things; they use translate/rotate so the scroll script can still use transform */
+.float,.leaf{position:absolute;pointer-events:none}
+.float{width:clamp(44px,6vw,88px);animation:bob 5s ease-in-out infinite alternate}
+@keyframes bob{from{translate:0 -12px;rotate:-12deg}to{translate:0 18px;rotate:10deg}}
+.toy{width:clamp(54px,7vw,104px);height:auto;top:auto;left:auto;transform-origin:50% 50%;animation:bob 5s ease-in-out infinite alternate;filter:drop-shadow(0 10px 18px rgba(8,8,40,.4))}
+.toy:nth-of-type(odd){animation-delay:-2.4s}
+.leaf{top:-40px;width:20px;animation:fall 11s linear infinite}
+@keyframes fall{to{translate:-90px 115vh;rotate:540deg}}
+.scene:not(.live) .float,.scene:not(.live) .leaf,.scenery:not(.live) .toy{animation-play-state:paused}
+
+/* ---------- backdrops behind ordinary sections and pages ---------- */
+html.para-on .scenery{display:block;position:absolute;inset:0;z-index:0;pointer-events:none}
+html.para-on .scenery.fixed{position:fixed}
+/* sections melt into each other instead of meeting at a hard line */
+.scenery:not(.fixed){-webkit-mask-image:linear-gradient(180deg,transparent,#000 150px);mask-image:linear-gradient(180deg,transparent,#000 150px)}
+.view{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;isolation:isolate}
+.t-dusk .view{background:linear-gradient(180deg,#27265f 0%,#5f52a0 30%,#d9809f 54%,#ffba8a 70%,#ffdca8 100%)}
+.t-night .view{background:linear-gradient(180deg,#070b24 0%,#131a47 40%,#2d2e66 68%,#5a3f7c 100%)}
+.t-gold .view{background:linear-gradient(180deg,#33306f 0%,#8a5796 32%,#e8837f 56%,#ffb27a 74%,#ffd99c 100%)}
+.t-day .view{background:linear-gradient(180deg,#4a92d6 0%,#86c0ec 40%,#d3ebfb 68%,#fdf1da 100%)}
+
+/* ---------- the same style on everything else ---------- */
+html.para-on{background:#141138}
+html.para-on body,html.para-on:lang(ru) body,html.para-on:lang(kk) body{background:#141138;color:#eef0ff;font-family:'Montserrat',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:500;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+html.para-on h1,html.para-on h2,html.para-on h3{font-family:'Montserrat',system-ui,sans-serif;font-weight:800;text-transform:none;line-height:1.15}
+html.para-on ::selection{background:#ffd9a0;color:#181240}
+
+html.para-on .nav{background:rgba(20,17,56,.82);border-bottom:1px solid rgba(255,255,255,.18);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-family:'Montserrat',system-ui,sans-serif;font-weight:800;font-size:11px;letter-spacing:.08em;padding-top:11px;padding-bottom:11px}
+html.para-on .nav nav a,html.para-on .nav>a{border-radius:99px;padding:6px 10px}
+html.para-on .nav a:hover{background:rgba(255,255,255,.18);color:#fff}
+html.para-on .seg{box-shadow:none;gap:2px;padding:3px;border-radius:99px;background:rgba(255,255,255,.14);font-family:'Montserrat',system-ui,sans-serif;font-weight:800}
+html.para-on .seg button{background:transparent;color:#fff;border-radius:99px;padding:5px 9px}
+html.para-on .seg button:hover{background:rgba(255,255,255,.25)}
+html.para-on .seg button[aria-pressed=true]{background:#fff;color:#181240}
+.tools{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+html.para-on .tools .seg{background:rgba(20,17,56,.7)}
+
+/* sections of "My life" */
+html.para-on .block{border-top:0;overflow:clip;min-height:100vh;padding-top:120px}
+html.para-on .block>.scenery{position:absolute;z-index:0}
+html.para-on #rain{display:none}
+html.para-on .block h2{font-size:clamp(30px,4.4vw,60px);color:#fff;text-shadow:0 4px 24px rgba(10,8,34,.55);margin-bottom:34px}
+html.para-on .sub-h,html.para-on .hobcol h3{font-size:13px !important;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#ffe2b4;display:inline-block;padding:7px 14px;border-radius:99px;background:rgba(18,15,46,.72)}
+html.para-on .pb,html.para-on .btn,html.para-on .timeline,html.para-on .wins,html.para-on .blog p{background:rgba(18,15,46,.76);border:1px solid rgba(255,255,255,.22);border-radius:22px;box-shadow:0 18px 46px rgba(14,10,40,.34);color:#eef0ff}
+html.para-on .term{font-family:ui-monospace,Consolas,monospace;font-size:15px;line-height:1.7;color:#cfd4ff}
+html.para-on .term .bar,html.para-on .timeline .d{font-family:'Montserrat',system-ui,sans-serif;font-weight:800;font-size:11px;letter-spacing:.14em;color:#ffb98c}
+html.para-on .num b,html.para-on .tile b,html.para-on .tile .t,html.para-on .soc .btn b{font-family:'Montserrat',system-ui,sans-serif;font-weight:800}
+html.para-on .num b{font-size:min(38px,11cqw)}
+html.para-on .num span,html.para-on .tile span.d,html.para-on .timeline span.m,html.para-on .wins li{color:#d5d8ff}
+html.para-on .timeline{margin:0;border-left:1px solid rgba(255,255,255,.22);padding:26px 26px 4px 52px}
+html.para-on .timeline li:before{left:-32px;width:12px;height:12px;border-radius:50%;border:3px solid #ffd9a0;background:#181240}
+html.para-on .timeline li.now:before{background:#ffd9a0}
+html.para-on .timeline b{font-weight:800}
+html.para-on .stack li{font-family:'Montserrat',system-ui,sans-serif;font-weight:800;font-size:12px;letter-spacing:.04em;padding:10px 16px;border-radius:99px;background:rgba(18,15,46,.8);border:1px solid rgba(255,255,255,.25);box-shadow:none}
+html.para-on .stack li:hover{background:#fff;color:#181240}
+html.para-on .stack{gap:12px}
+html.para-on .wins{padding:24px 26px}
+html.para-on .wins .r,html.para-on .wins .r.s{font-family:'Montserrat',system-ui,sans-serif;font-weight:800;font-size:11px;background:#ffd9a0;color:#181240;border-radius:99px;box-shadow:none;padding:4px 10px}
+html.para-on .wins .r.s{background:rgba(255,255,255,.85)}
+html.para-on .tile .t{font-size:18px}
+html.para-on .tile b{font-size:44px;line-height:1.1;color:#ffd9a0}
+html.para-on .rec:before{border-radius:50%;background:#ff6a5a}
+html.para-on .blog p{display:inline-block;padding:14px 20px;border-radius:16px}
+html.para-on .soc .btn b{font-size:15px;letter-spacing:.06em}
+html.para-on .soc .btn span{color:#b9bbe6;font-size:15px}
+html.para-on .tile:hover,html.para-on .btn:hover,html.para-on .btn:focus-visible{background:#fff;color:#181240;box-shadow:0 22px 50px rgba(14,10,40,.4);transform:translateY(-4px)}
+html.para-on .tile:hover span,html.para-on .tile:hover b,html.para-on .btn:hover span,html.para-on .btn:hover p,html.para-on .btn:hover h2,html.para-on .btn:hover .n{color:#181240}
+html.para-on .foot{position:relative;border-top:0;background:#141138;font-family:'Montserrat',system-ui,sans-serif;font-weight:800;font-size:11px;letter-spacing:.14em;color:#b9bbe6}
+
+/* main page */
+html.para-on #bg{display:none}
+html.para-on .landing .kicker{font-family:'Montserrat',system-ui,sans-serif;font-weight:800;letter-spacing:.2em;color:#ffd9a0;margin-bottom:18px;display:inline-block;padding:7px 14px;border-radius:99px;background:rgba(18,15,46,.72)}
+html.para-on .landing h1{font-size:clamp(40px,7.4vw,96px);line-height:1.02;color:#fff;text-shadow:0 8px 34px rgba(10,8,34,.55)}
+html.para-on .landing .sub,html.para-on .where{font-family:'Montserrat',system-ui,sans-serif;font-weight:800;color:#fff;text-shadow:0 2px 12px rgba(10,8,34,.85)}
+html.para-on .where{color:#ffe2b4;margin-bottom:34px}
+html.para-on .choices .btn h2{font-size:clamp(22px,2.6vw,32px);color:#fff}
+html.para-on .choices .btn p{font-size:15px;color:#d5d8ff}
+html.para-on .choices .btn .n{font-family:'Montserrat',system-ui,sans-serif;font-weight:800;color:#ffb98c}
+html.para-on .choices .btn:hover h2,html.para-on .choices .btn:hover p,html.para-on .choices .btn:hover .n{color:#181240}
+
+/* links page */
+html.para-on .simple{position:relative;z-index:1}
+html.para-on .simple .back{font-family:'Montserrat',system-ui,sans-serif;font-weight:800;color:#fff;text-shadow:0 2px 10px rgba(10,8,34,.8)}
+html.para-on .simple h1{font-size:clamp(28px,5vw,46px);color:#fff;text-shadow:0 6px 26px rgba(10,8,34,.6)}
+html.para-on .simple .role{color:#fff;font-weight:800;text-shadow:0 2px 12px rgba(10,8,34,.85)}
+html.para-on .linklist{gap:16px}
+html.para-on .linklist .l{font-family:'Montserrat',system-ui,sans-serif;font-weight:800;font-size:17px}
+html.para-on .linklist .u{font-size:14px;color:#b9bbe6}
+
+/* CV: a clean sheet lying over the mountains */
+html.para-on .bar{position:relative;z-index:1;font-family:'Montserrat',system-ui,sans-serif;font-weight:800;font-size:11px;letter-spacing:.08em}
+html.para-on .bar>a,html.para-on .bar>button{background:rgba(20,17,56,.7);border-radius:99px;padding:8px 14px}
+html.para-on .bar>a:hover,html.para-on .bar>button:hover{background:#fff;color:#181240}
+html.para-on .paper{position:relative;z-index:1;background:rgba(255,255,255,.95);color:#181240;border-radius:26px;box-shadow:0 30px 80px rgba(14,10,40,.35)}
+html.para-on .paper p,html.para-on .paper li{color:#232049}
+html.para-on .paper a{color:#2c3c8e}
+html.para-on .paper h1{font-size:clamp(28px,4.4vw,42px)}
+html.para-on .paper h2{font-size:18px;color:#2c3c8e;border-bottom:3px solid #ffba8a}
+html.para-on .paper .role,html.para-on:lang(ru) .paper .role,html.para-on:lang(kk) .paper .role{font-family:'Montserrat',system-ui,sans-serif;font-weight:800;font-size:12px;letter-spacing:.06em;color:#7560b8}
+html.para-on .paper li:before{border-radius:50%;background:#e8837f;top:.55em}
+html.para-on .paper .row b{font-family:'Montserrat',system-ui,sans-serif;font-weight:800;font-size:15px}
+html.para-on .paper .when{color:#66618c}
+
+/* phones and other tall screens: picture on top, card at the bottom */
+@media(max-aspect-ratio:1/1){
+  .scene{height:220vh}
+  .cwrap{align-items:flex-end;padding:0 12px 12px;justify-content:center}
+  .card{width:100%;max-width:560px;max-height:56dvh;padding:16px 18px;border-radius:18px;font-size:13.5px;line-height:1.45}
+  .card h1{font-size:27px;margin-bottom:8px}
+  .card h2{font-size:32px;margin-bottom:2px}
+  .card h3{font-size:17px;margin-bottom:8px}
+  .card .tag{margin-bottom:6px;font-size:10px}
+  .card p{margin-bottom:8px}
+  .card .from{margin-bottom:8px}
+  .card .chips{gap:6px;margin-bottom:8px}
+  .card .chips li{font-size:9.5px;padding:4px 8px}
+  .card .scroll{display:none}
+  .front{--ph:46dvh;--pb:calc(var(--card,300px) + 72px - var(--ph) * .208);transform-origin:50% 100%}
+  .who{right:auto;left:50%;translate:-50% 0}
+  .s-astana .front{--ph:54dvh;--pb:calc(var(--card,220px) + 12px - var(--ph) * .24)}
+  .s-astana .who{right:auto}
+  .s-school .front{--ph:50dvh;--pb:calc(var(--card,220px) + 12px - var(--ph) * .09)}
+  .s-school .who{right:auto;left:62%}
+  .kok{left:calc(17% - 58dvh * 405 / 900);height:58%;bottom:34%}
+  .expo{left:calc(50% - 62dvh * 450 / 800);height:62%;bottom:19%}
+  .bld{height:46%;bottom:30%;object-position:54% 100%;transform-origin:12% 100%}
+  .s-school .ground{position:absolute;left:0;right:0;bottom:0;height:calc(30% + 2px)}
+  .sun{left:64%;top:12%}
+  .float{width:44px}
+  .near-l,.near-r{height:40vh}
+  .near-l{left:-14vw}
+  .near-r{right:-14vw}
+  .top-l,.top-r{height:20vh;top:7vh}
+  .scenery .top-l,.scenery .top-r{height:14vh;top:0}
+  .scenery.fixed .toy{display:none}
+  .bigcap{width:96px}
+}
+.ground{display:none}
+@media(max-aspect-ratio:1/1){.ground{display:block;background:linear-gradient(#8b909b,#6c717d)}}
+/* short landscape screens */
+@media(max-height:560px) and (min-aspect-ratio:1/1){
+  .card{font-size:12.5px;padding:14px 18px;line-height:1.4}
+  .card h1{font-size:24px;margin-bottom:6px}.card h2{font-size:28px}.card h3{font-size:15px;margin-bottom:6px}
+  .card p,.card .chips,.card .from{margin-bottom:6px}.card .chips li{font-size:9px;padding:3px 7px}.card .scroll{display:none}
+}
+@media(max-width:860px){
+  html.para-on .block{padding-top:96px}
+  html.para-on .nav{font-size:9px;letter-spacing:.04em}
+  html.para-on .seg button{padding:5px 6px}
+}
+@media(max-width:700px){
+  html.para-on .landing{padding-top:72px}
+}
+@media(prefers-reduced-motion:reduce){.float,.leaf,.toy{animation:none}.leaf{display:none}.scene{height:120vh}}
+
+/* paper output stays plain black on white */
+@media print{
+  .scenery,.tools{display:none !important}
+  html.para-on,html.para-on body{background:#fff}
+  html.para-on .paper{background:#fff;box-shadow:none;border-radius:0;color:#000}
+  html.para-on .paper p,html.para-on .paper li,html.para-on .paper a,html.para-on .paper h2,html.para-on .paper .role,html.para-on .paper .when{color:#000}
+  html.para-on .paper h2{border-bottom-color:#000}
+  html.para-on .paper li:before{background:#000}
+}

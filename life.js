@@ -7,7 +7,6 @@
   const LV = [0, 70, 140, 205, 255];
   const COL = LV.map(v => 'rgb(' + v + ',' + v + ',' + v + ')');
   const names = ['hero', 'aitu', 'school'];
-  const labels = ['01 / ME', '02 / AITU - CYBERSECURITY DIPLOMA', '03 / NSPhM'];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // deterministic randomness so the swarm looks the same every visit
@@ -199,7 +198,7 @@
   function draw(P) {
     if (gl) drawGL(P); else if (ctx) draw2d(P);   // neither while a lost WebGL context is being restored
     const idx = clamp(Math.round(P), 0, names.length - 1);
-    if (idx !== lastLabel) { lastLabel = idx; cap.textContent = labels[idx]; }
+    if (idx !== lastLabel) { lastLabel = idx; cap.textContent = T('cap' + (idx + 1)); }
   }
 
   // the fine 224x224 set is only fetched for big frames (laptops/desktops) and only when WebGL can draw it
@@ -215,6 +214,7 @@
   }
 
   function resize() {
+    if (document.documentElement.classList.contains('para-on')) return;   // stage is hidden
     const el = canvas.parentElement;
     el.style.width = '';                                   // let CSS size the frame, then measure it
     const natural = el.getBoundingClientRect().width;
@@ -272,7 +272,7 @@
     draw(cur);
     if (cur !== target) raf = requestAnimationFrame(loop); else lastT = 0;
   }
-  function onScroll() { if (!raf) raf = requestAnimationFrame(loop); }
+  function onScroll() { if (!raf && !document.documentElement.classList.contains('para-on')) raf = requestAnimationFrame(loop); }
 
   if (!initGL()) initFallback();
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); gl = null; });
@@ -281,27 +281,28 @@
   let rt = 0;
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { resize(); onScroll(); }, 80); });
+  addEventListener('langchange', () => { lastLabel = -1; draw(cur); });
   cur = target = readTarget();
   resize();
 
   /* programming block: terminal + pixel rain */
   const term = document.getElementById('term');
   if (term) {
+    let typed = false;
+    const type = () => typeLines(term, [
+      { html: '<span class="p">&gt;</span> whoami' },
+      { html: T('role_line').toLowerCase(), instant: true },
+      { html: '<span class="p">&gt;</span> experience --corporate' },
+      { html: T('term_years'), instant: true },
+      { html: '<span class="p">&gt;</span> olympiad --school' },
+      { html: T('term_team'), instant: true },
+      { html: '<span class="p">&gt;</span> stack --list' }
+    ], 38);
     const to = new IntersectionObserver(es => {
-      if (es[0].isIntersecting) {
-        to.disconnect();
-        typeLines(term, [
-          { html: '<span class="p">&gt;</span> whoami' },
-          { html: 'fde / swe / ai researcher', instant: true },
-          { html: '<span class="p">&gt;</span> experience --corporate' },
-          { html: '4+ years', instant: true },
-          { html: '<span class="p">&gt;</span> olympiad --school' },
-          { html: 'programming team member', instant: true },
-          { html: '<span class="p">&gt;</span> stack --list' }
-        ], 38);
-      }
+      if (es[0].isIntersecting) { to.disconnect(); typed = true; type(); }
     }, { threshold: 0.5 });
     to.observe(term);
+    addEventListener('langchange', () => { if (typed) type(); });
   }
   const rain = document.getElementById('rain');
   if (rain) pixelField(rain, { dir: 1, density: 0.00006, size: 8, fps: 12, trail: 3, min: 0.12, max: 0.55 });

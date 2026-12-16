@@ -147,3 +147,27 @@ canvas{image-rendering:pixelated}
   .rv{opacity:1;transform:none}.rv.in{animation:none}
   .stack li{opacity:1}.stack.in li{animation:none}
 }
+
+/* language and style switches */
+.seg{display:inline-flex;box-shadow:0 0 0 3px #fff;font-family:'Press Start 2P',monospace;font-size:9px}
+.seg button{font:inherit;color:#fff;background:#000;border:0;padding:6px 8px;cursor:pointer;line-height:1.4}
+.seg button[aria-pressed=true]{background:#fff;color:#000}
+.seg button:hover{background:#8a8a8a;color:#000}
+.corner{position:fixed;top:16px;right:18px;z-index:60}
+.from{color:#fff !important}
+/* VT323 has no Cyrillic, so Russian and Kazakh use Handjet */
+html:lang(ru) body,html:lang(kk) body{font-family:'Handjet','VT323',ui-monospace,monospace;font-weight:500;font-size:27px}
+html:lang(ru) .num b,html:lang(kk) .num b{font-size:min(40px,10cqw)}
+@media(max-width:860px){
+  html:lang(ru) body,html:lang(kk) body{font-size:24px}
+  .nav{padding:12px 10px;font-size:8px;gap:8px}
+  .seg{font-size:8px}.seg button{padding:5px 5px}
+}
+@media(max-width:600px){.nav nav{display:none}}
+@media(max-width:360px){.nav>a{font-size:0}.nav>a:before{content:'<';font-size:10px}}
+.landing .sub{margin-bottom:16px}
+.where{color:var(--g1);margin-bottom:40px}
+.bar .seg{box-shadow:0 0 0 3px #fff}
+.bar .seg button{padding:6px 8px;background:#000;color:#fff}
+.bar .seg button[aria-pressed=true]{background:#fff;color:#000}
+html:lang(ru) .paper .role,html:lang(kk) .paper .role{line-height:2}
