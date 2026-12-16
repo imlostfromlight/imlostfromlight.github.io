@@ -3,39 +3,247 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nadyrkhan Shyntemir</title>
-<meta name="description" content="Nadyrkhan Shyntemir from Almaty, born 2006 - FDE, SWE, AI researcher. Cybersecurity graduate of AITU.">
+<title>Shyntemir Nadyrkhan — Full-Stack &amp; Forward Deployed Engineer</title>
+<meta name="description" content="Full-Stack and Forward Deployed Engineer in Almaty. Web products and AI features. Cybersecurity graduate of Astana IT University.">
+<meta property="og:title" content="Shyntemir Nadyrkhan — Full-Stack &amp; Forward Deployed Engineer">
+<meta property="og:description" content="Web products and AI features. Experience, projects and CV.">
+<meta property="og:image" content="https://imlostfromlight.github.io/pro/me.jpg">
+<meta property="og:url" content="https://imlostfromlight.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232348c9'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='15' font-weight='700' text-anchor='middle' fill='white'%3ESN%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Handjet:wght@500&family=Montserrat:wght@500;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=4">
-<link rel="stylesheet" href="para.css?v=2">
-<script>try{if((new URLSearchParams(location.search).get('style')||localStorage.getItem('style'))==='parallax')document.documentElement.classList.add('para-on')}catch(e){}</script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="pro/pro.css?v=1">
+<style>
+  .hero{padding:72px 0 56px}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:56px;align-items:center}
+  .role{font-size:clamp(19px,2.2vw,24px);font-weight:700;color:var(--accent);margin-top:14px;line-height:1.35}
+  .photo{border-radius:24px;width:100%;height:auto;max-width:380px;justify-self:end;box-shadow:0 30px 60px -30px rgba(14,23,38,.45)}
+  .stats .card{padding:20px}
+  .stats b{display:block;font-size:clamp(24px,3vw,32px);letter-spacing:-.02em;line-height:1.1}
+  .stats span{display:block;font-size:13.5px;color:var(--muted);margin-top:6px;line-height:1.45}
+  .skills .chips{margin-top:0}
+  @media(max-width:860px){
+    .hero{padding:36px 0 40px}
+    .hero .wrap{grid-template-columns:1fr;gap:22px}
+    .photo{order:-1;justify-self:start;width:112px;height:112px;object-fit:cover;object-position:50% 12%;border-radius:50%}
+  }
+</style>
 </head>
-<body class="landing" data-scenery="dusk">
-<canvas id="bg"></canvas>
-<div class="tools corner"><div class="seg styleseg"><button type="button" data-style="pixel" data-i18n="st_pixel">PIXEL</button><button type="button" data-style="parallax" data-i18n="st_para">PARALLAX</button></div><div class="seg langseg"></div></div>
-<main>
-  <p class="kicker px">&gt; portfolio.exe<span class="blink">_</span></p>
-  <h1>Nadyrkhan<br>Shyntemir</h1>
-  <p class="sub"><span>FDE</span><span>/</span><span>SWE</span><span>/</span><span data-i18n="airole">AI&nbsp;Researcher</span></p>
-  <p class="where" data-i18n="where">Almaty, Kazakhstan &middot; 20 y.o.</p>
-  <div class="choices">
-    <a class="btn" href="links.html">
-      <span class="n">[ 01 ]</span>
-      <h2 data-i18n="home_links">Links</h2>
-      <p data-i18n="home_links_p">Only links. CV, social media, GitHub.</p>
-    </a>
-    <a class="btn" href="life.html">
-      <span class="n">[ 02 ]</span>
-      <h2 data-i18n="home_life">My life</h2>
-      <p data-i18n="home_life_p">Education, code, sport, films. Scroll down.</p>
-    </a>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top">Shyntemir Nadyrkhan</a>
+  <nav class="nav">
+    <a href="#experience" data-i18n="n_exp">Experience</a>
+    <a href="#projects" data-i18n="n_proj">Projects</a>
+    <a href="#skills" data-i18n="n_skills">Skills</a>
+    <a href="#contact" data-i18n="n_contact">Contact</a>
+  </nav>
+  <div class="langs"></div>
+  <a class="btn sm" data-cv href="Shyntemir-Nadyrkhan-CV.pdf" download data-i18n="cv_short">CV (PDF)</a>
+</div></header>
+
+<main id="top">
+
+<div class="hero"><div class="wrap">
+  <div>
+    <span class="badge"><i></i><span data-i18n="open">Open to new opportunities</span></span>
+    <h1>Shyntemir Nadyrkhan</h1>
+    <p class="role" data-i18n="role">Full-Stack &amp; Forward Deployed Engineer · AI</p>
+    <p class="lead" data-i18n="lead">I build web products and AI features end to end: from talking to the customer to a working release. Cybersecurity graduate of Astana IT University, reserve army officer, hackathon winner.</p>
+    <p class="meta" data-i18n="where">Almaty, Kazakhstan · born 2006</p>
+    <div class="actions">
+      <a class="btn" href="https://t.me/ImShanti" target="_blank" rel="noopener" data-i18n="write">Message me on Telegram</a>
+      <a class="btn ghost" data-cv href="Shyntemir-Nadyrkhan-CV.pdf" download data-i18n="cv">Download CV</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/shyntemir-nadyrkhan-625908253" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/imlostfromlight" target="_blank" rel="noopener">GitHub</a>
+    </div>
   </div>
+  <img class="photo" src="pro/me.jpg" width="640" height="800" alt="Shyntemir Nadyrkhan">
+</div></div>
+
+<div class="wrap">
+  <div class="grid g4 stats">
+    <div class="card"><b>4+</b><span data-i18n="s1">years of corporate software development</span></div>
+    <div class="card"><b>4</b><span data-i18n="s2">hackathon awards, 2021–2026</span></div>
+    <div class="card"><b>37% → 7%</b><span data-i18n="s3">failed product placements in Polka.ai tests on the case data</span></div>
+    <div class="card"><b>AITU</b><span data-i18n="s4">diploma in Cybersecurity</span></div>
+  </div>
+</div>
+
+<section id="experience"><div class="wrap">
+  <h2 data-i18n="h_exp">Experience</h2>
+  <ul class="rows">
+    <li><time data-i18n="w1">Jun 2026 — present</time><div><h3>Full Stack Engineer · truemasters.kz</h3><p data-i18n="t1">Full-time</p></div></li>
+    <li><time data-i18n="w2">Dec 2024 — present</time><div><h3>Forward Deployed Engineer</h3><p data-i18n="t2">Self-employed</p></div></li>
+    <li><time data-i18n="w3">Dec 2023 — Dec 2024</time><div><h3>Full Stack Engineer · Oysyn</h3><p data-i18n="t3">Part-time, Astana</p></div></li>
+  </ul>
+</div></section>
+
+<section id="projects" class="soft"><div class="wrap">
+  <h2 data-i18n="h_proj">Selected projects</h2>
+
+  <article class="card feature">
+    <img src="pro/polka.jpg" width="1120" height="700" loading="lazy" alt="Polka.ai interface">
+    <div>
+      <span class="badge" data-i18n="pk_badge">1st place · AIESEC 2026 · team project</span>
+      <h3>Polka.ai</h3>
+      <p data-i18n="pk_1">A recommender for sales reps: which new product to put in which store, how much it will sell, and where not to put it.</p>
+      <p data-i18n="pk_2">On the case data (synthetic): forecast error 1.57× against 2.61× for the baseline, failed placements 7% against 37%.</p>
+      <ul class="chips"><li>Python</li><li>Machine learning</li></ul>
+      <div class="links"><a href="https://polka-ai.pages.dev/" target="_blank" rel="noopener" data-i18n="demo">Live demo ↗</a><a href="https://github.com/imlostfromlight/polka_ai" target="_blank" rel="noopener" data-i18n="code">Code ↗</a></div>
+    </div>
+  </article>
+
+  <div class="grid g3">
+    <article class="card">
+      <h3>Deepfake Image Detector</h3>
+      <p data-i18n="pr_deep">Detects AI-generated and manipulated faces in images, documents and live video, with heatmaps that show why.</p>
+      <ul class="chips"><li>PyTorch</li><li>CLIP + LoRA</li><li>Django</li><li>React</li></ul>
+      <div class="links"><a href="https://github.com/imlostfromlight/Deepfake-image-detector" target="_blank" rel="noopener" data-i18n="code">Code ↗</a></div>
+    </article>
+    <article class="card">
+      <h3>OneContract</h3>
+      <p data-i18n="pr_one">Contracts and e-signature platform: digital signature (ECP / SIGEX), SMS codes and AI summaries of documents.</p>
+      <ul class="chips"><li>Django</li><li>ECP / SIGEX</li><li>LLM</li></ul>
+      <div class="links"><span data-i18n="private">Private repository</span></div>
+    </article>
+    <article class="card">
+      <h3>Event Manager</h3>
+      <p data-i18n="pr_event">Events with registration, QR tickets, organizer dashboards and Excel export.</p>
+      <ul class="chips"><li>React</li><li>Django REST</li><li>Celery</li></ul>
+      <div class="links"><a href="https://github.com/imlostfromlight/event_manager" target="_blank" rel="noopener" data-i18n="code">Code ↗</a></div>
+    </article>
+    <article class="card">
+      <h3>Sales Forecast</h3>
+      <p data-i18n="pr_sales">Forecasting dashboard with Kazakhstan holidays, what-if scenarios and backtesting.</p>
+      <ul class="chips"><li>FastAPI</li><li>React</li><li>scikit-learn</li></ul>
+      <div class="links"><a href="https://github.com/imlostfromlight/sales_forecast" target="_blank" rel="noopener" data-i18n="code">Code ↗</a></div>
+    </article>
+    <article class="card">
+      <h3>ARP Guard</h3>
+      <p data-i18n="pr_arp">Real-time detection of ARP spoofing in a local network, with alerts and protection.</p>
+      <ul class="chips"><li>Scapy</li><li>FastAPI</li><li>React</li></ul>
+      <div class="links"><a href="https://github.com/imlostfromlight/ARP_Guard" target="_blank" rel="noopener" data-i18n="code">Code ↗</a></div>
+    </article>
+    <article class="card">
+      <h3 data-i18n="qr_name">Malicious QR detector</h3>
+      <p data-i18n="pr_qr">Scores a QR code or link from 0 to 100 using heuristics, VirusTotal and Google Safe Browsing.</p>
+      <ul class="chips"><li>Django REST</li><li>React</li></ul>
+      <div class="links"><a href="https://github.com/imlostfromlight/Detection-of-malicious-QR-codes" target="_blank" rel="noopener" data-i18n="code">Code ↗</a></div>
+    </article>
+  </div>
+</div></section>
+
+<section id="achievements"><div class="wrap">
+  <h2 data-i18n="h_ach">Hackathons</h2>
+  <ul class="rows">
+    <li><span class="k">2026</span><div><h3 data-i18n="a1">AIESEC — 1st place</h3><p>Polka.ai</p></div></li>
+    <li><span class="k">2025</span><div><h3 data-i18n="a2">Decentrathon — 2nd place</h3></div></li>
+    <li><span class="k">2022</span><div><h3 data-i18n="a3">GameDev vs GovTech — 1st place</h3><p>Terricon Valley</p></div></li>
+    <li><span class="k">2021</span><div><h3 data-i18n="a4">SU Game Jam — Best Junior Team</h3><p>Satpayev University</p></div></li>
+  </ul>
+</div></section>
+
+<section id="skills" class="soft"><div class="wrap">
+  <h2 data-i18n="h_skills">Skills</h2>
+  <ul class="rows skills">
+    <li><span class="k">Backend</span><ul class="chips"><li>Python</li><li>Django</li><li>FastAPI</li><li>Node.js</li><li>REST API</li></ul></li>
+    <li><span class="k">Frontend</span><ul class="chips"><li>JavaScript</li><li>TypeScript</li><li>React</li><li>Tailwind CSS</li><li>HTML / CSS</li></ul></li>
+    <li><span class="k">AI / ML</span><ul class="chips"><li>PyTorch</li><li>scikit-learn</li><li>Transformers</li><li data-i18n="llm">LLM applications</li></ul></li>
+    <li><span class="k" data-i18n="k_data">Data &amp; tools</span><ul class="chips"><li>PostgreSQL</li><li>MongoDB</li><li>SQL</li><li>Docker</li><li>Git</li></ul></li>
+    <li><span class="k" data-i18n="k_sec">Security</span><ul class="chips"><li data-i18n="pentest">Penetration testing</li><li>Nmap</li><li>Scapy</li><li>Wazuh</li></ul></li>
+    <li><span class="k" data-i18n="k_also">Also</span><ul class="chips"><li>Flutter</li><li>Dart</li><li>MQTT</li></ul></li>
+  </ul>
+</div></section>
+
+<section id="education"><div class="wrap">
+  <h2 data-i18n="h_edu">Education</h2>
+  <ul class="rows">
+    <li><span class="k">AITU</span><div><h3>Astana IT University</h3><p data-i18n="e1">Diploma in Cybersecurity</p></div></li>
+    <li><span class="k" data-i18n="e2k">School</span><div><h3 data-i18n="e2">NSPhM</h3><p data-i18n="e2p">Member of the olympiad programming team</p></div></li>
+  </ul>
+</div></section>
+
+<section id="contact" class="cta"><div class="wrap">
+  <h2 data-i18n="h_contact">Looking for an engineer? Let's talk.</h2>
+  <p class="lead" data-i18n="c_lead">Write me on Telegram or LinkedIn. Tell me about the role and the team.</p>
+  <div class="actions">
+    <a class="btn" href="https://t.me/ImShanti" target="_blank" rel="noopener">Telegram @ImShanti</a>
+    <a class="btn ghost" href="https://www.linkedin.com/in/shyntemir-nadyrkhan-625908253" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn ghost" data-cv href="Shyntemir-Nadyrkhan-CV.pdf" download data-i18n="cv">Download CV</a>
+  </div>
+</div></section>
 </main>
-<script src="i18n.js?v=1"></script>
-<script src="px.js?v=3"></script>
-<script>pixelField(document.getElementById('bg'),{dir:-1,density:0.00008,size:6,fps:12,trail:2,min:0.1,max:0.5});</script>
-<script src="para.js?v=2"></script>
+
+<footer><div class="wrap">
+  <span>© 2026 Shyntemir Nadyrkhan</span>
+  <span><a href="https://github.com/imlostfromlight" target="_blank" rel="noopener">GitHub</a><a href="cv.html" data-i18n="cv_web">CV online</a></span>
+</div></footer>
+
+<script>
+window.DICT = {
+  ru: {
+    _title: 'Shyntemir Nadyrkhan — Full-Stack и Forward Deployed Engineer',
+    n_exp: 'Опыт', n_proj: 'Проекты', n_skills: 'Навыки', n_contact: 'Контакты', cv_short: 'CV (PDF)',
+    open: 'Открыт к предложениям',
+    role: 'Full-Stack и Forward Deployed Engineer · AI',
+    lead: 'Делаю веб-продукты и AI-функции от начала до конца: от разговора с клиентом до работающего релиза. Выпускник Astana IT University по кибербезопасности, офицер запаса, победитель хакатонов.',
+    where: 'Алматы, Казахстан · 2006 г.р.',
+    write: 'Написать в Telegram', cv: 'Скачать CV',
+    s1: 'года корпоративной разработки', s2: 'награды на хакатонах, 2021–2026', s3: 'неудачных постановок товара в тестах Polka.ai на данных кейса', s4: 'диплом по кибербезопасности',
+    h_exp: 'Опыт работы',
+    w1: 'Июнь 2026 — сейчас', w2: 'Дек 2024 — сейчас', w3: 'Дек 2023 — дек 2024',
+    t1: 'Полная занятость', t2: 'Самозанятость', t3: 'Частичная занятость, Астана',
+    h_proj: 'Избранные проекты',
+    pk_badge: '1 место · AIESEC 2026 · командный проект',
+    pk_1: 'Подсказчик для торгового представителя: какой новый товар в какой магазин поставить, сколько он продаст и куда его не ставить.',
+    pk_2: 'На данных кейса (синтетических): ошибка прогноза 1,57× против 2,61× у базового решения, неудачных постановок 7% против 37%.',
+    demo: 'Открыть демо ↗', code: 'Код ↗', private: 'Закрытый репозиторий',
+    pr_deep: 'Находит сгенерированные и изменённые лица на фото, в документах и в живом видео, тепловые карты показывают почему.',
+    pr_one: 'Платформа договоров и электронной подписи: ЭЦП (SIGEX), SMS-коды и AI-резюме документов.',
+    pr_event: 'Мероприятия с регистрацией, QR-билетами, панелью организатора и выгрузкой в Excel.',
+    pr_sales: 'Дашборд прогноза продаж с праздниками Казахстана, сценариями «что если» и проверкой на истории.',
+    pr_arp: 'Обнаружение ARP-спуфинга в локальной сети в реальном времени, с оповещениями и защитой.',
+    qr_name: 'Детектор вредоносных QR',
+    pr_qr: 'Оценивает QR-код или ссылку от 0 до 100: эвристики, VirusTotal и Google Safe Browsing.',
+    h_ach: 'Хакатоны', a1: 'AIESEC — 1 место', a2: 'Decentrathon — 2 место', a3: 'GameDev vs GovTech — 1 место', a4: 'SU Game Jam — лучшая junior-команда',
+    h_skills: 'Навыки', llm: 'LLM-приложения', k_data: 'Данные и инструменты', k_sec: 'Безопасность', pentest: 'Пентест', k_also: 'Ещё',
+    h_edu: 'Образование', e1: 'Диплом по кибербезопасности', e2k: 'Школа', e2: 'РФМШ', e2p: 'Участник команды по олимпиадному программированию',
+    h_contact: 'Ищете инженера? Давайте поговорим.', c_lead: 'Напишите в Telegram или LinkedIn и расскажите о вакансии и команде.', cv_web: 'CV онлайн'
+  },
+  kz: {
+    _title: 'Shyntemir Nadyrkhan — Full-Stack және Forward Deployed Engineer',
+    n_exp: 'Тәжірибе', n_proj: 'Жобалар', n_skills: 'Дағдылар', n_contact: 'Байланыс', cv_short: 'CV (PDF)',
+    open: 'Ұсыныстарға ашықпын',
+    role: 'Full-Stack және Forward Deployed Engineer · AI',
+    lead: 'Веб-өнімдер мен AI функцияларын басынан аяғына дейін жасаймын: клиентпен сөйлесуден жұмыс істейтін релизге дейін. Astana IT University киберқауіпсіздік түлегі, запастағы офицер, хакатон жеңімпазы.',
+    where: 'Алматы, Қазақстан · 2006 ж.т.',
+    write: 'Telegram-ға жазу', cv: 'CV жүктеу',
+    s1: 'жылдан астам корпоративтік әзірлеу', s2: 'хакатон марапаты, 2021–2026', s3: 'Polka.ai сынағында кейс деректері бойынша сәтсіз орналастыру', s4: 'киберқауіпсіздік дипломы',
+    h_exp: 'Жұмыс тәжірибесі',
+    w1: 'Маусым 2026 — қазір', w2: 'Желтоқсан 2024 — қазір', w3: 'Желт. 2023 — желт. 2024',
+    t1: 'Толық жұмыс күні', t2: 'Өз бетімен жұмыс', t3: 'Жартылай жұмыс күні, Астана',
+    h_proj: 'Таңдаулы жобалар',
+    pk_badge: '1-орын · AIESEC 2026 · командалық жоба',
+    pk_1: 'Сауда өкіліне көмекші: қай дүкенге қандай жаңа тауар қою керек, ол қанша сатылады және қайда қоймаған дұрыс.',
+    pk_2: 'Кейс деректерінде (синтетикалық): болжам қатесі базалық шешімдегі 2,61×-ке қарсы 1,57×, сәтсіз орналастыру 37%-ға қарсы 7%.',
+    demo: 'Демоны ашу ↗', code: 'Код ↗', private: 'Жабық репозиторий',
+    pr_deep: 'Фотодағы, құжаттағы және тікелей бейнедегі жасанды немесе өзгертілген беттерді табады, жылу картасы себебін көрсетеді.',
+    pr_one: 'Шарттар мен электрондық қолтаңба платформасы: ЭЦҚ (SIGEX), SMS кодтар және құжаттың AI түйіндемесі.',
+    pr_event: 'Тіркелу, QR билеттер, ұйымдастырушы панелі және Excel-ге шығару бар іс-шаралар платформасы.',
+    pr_sales: 'Қазақстан мерекелері, «егер ... болса» сценарийлері және тарихта тексеруі бар сатылым болжамы.',
+    pr_arp: 'Жергілікті желідегі ARP-спуфингті нақты уақытта анықтау, ескерту және қорғау.',
+    qr_name: 'Зиянды QR анықтағыш',
+    pr_qr: 'QR кодты немесе сілтемені 0-ден 100-ге дейін бағалайды: эвристика, VirusTotal және Google Safe Browsing.',
+    h_ach: 'Хакатондар', a1: 'AIESEC — 1-орын', a2: 'Decentrathon — 2-орын', a3: 'GameDev vs GovTech — 1-орын', a4: 'SU Game Jam — үздік жас команда',
+    h_skills: 'Дағдылар', llm: 'LLM қосымшалары', k_data: 'Деректер мен құралдар', k_sec: 'Қауіпсіздік', pentest: 'Пентест', k_also: 'Тағы',
+    h_edu: 'Білімі', e1: 'Киберқауіпсіздік дипломы', e2k: 'Мектеп', e2: 'РФММ', e2p: 'Олимпиадалық бағдарламалау командасының мүшесі',
+    h_contact: 'Инженер іздеп жүрсіз бе? Сөйлесейік.', c_lead: 'Telegram немесе LinkedIn арқылы жазып, вакансия мен команда туралы айтыңыз.', cv_web: 'CV онлайн'
+  }
+};
+</script>
+<script src="pro/pro.js?v=1"></script>
 </body>
 </html>

@@ -1,91 +1,174 @@
 <!DOCTYPE html>
-<html lang="en" data-title="t_cv">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CV - Nadyrkhan Shyntemir</title>
+<title>Shyntemir Nadyrkhan — CV</title>
+<meta name="description" content="CV of Shyntemir Nadyrkhan: Full-Stack and Forward Deployed Engineer, Almaty.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232348c9'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='15' font-weight='700' text-anchor='middle' fill='white'%3ESN%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Handjet:wght@500&family=Montserrat:wght@500;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=4">
-<link rel="stylesheet" href="para.css?v=2">
-<script>try{if((new URLSearchParams(location.search).get('style')||localStorage.getItem('style'))==='parallax')document.documentElement.classList.add('para-on')}catch(e){}</script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="pro/pro.css?v=1">
 <style>
-  body{background:#000}
-  .bar{max-width:860px;margin:0 auto;padding:30px 24px 0;display:flex;justify-content:space-between;align-items:center;font-family:'Press Start 2P',monospace;font-size:10px}
-  .bar a,.bar button{color:#fff;background:none;border:0;font:inherit;text-decoration:none;cursor:pointer;padding:6px 8px}
-  .bar a:hover,.bar button:hover{background:#fff;color:#000}
-  .paper{max-width:860px;margin:26px auto 60px;background:#fff;color:#000;padding:54px 56px 60px}
-  .paper h1{font-size:clamp(18px,3.4vw,28px);margin-bottom:10px}
-  .paper .role{font-family:'Press Start 2P',monospace;font-size:10px;margin-bottom:26px;line-height:1.8}
-  .paper h2{font-size:12px;border-bottom:4px solid #000;padding-bottom:10px;margin:36px 0 18px}
-  .paper p,.paper li{color:#111}
-  .paper ul{list-style:none}
-  .paper li{margin-bottom:12px;padding-left:1.3em;position:relative}
-  .paper li:before{content:'';position:absolute;left:0;top:.42em;width:.48em;height:.48em;background:#000}
-  .paper .row b{font-weight:400;font-family:'Press Start 2P',monospace;font-size:10px;display:block;margin-bottom:4px}
-  .paper .when{color:#555}
-  .paper a{color:#000}
-  .contacts{display:flex;gap:10px 26px;flex-wrap:wrap}
-  @media(max-width:640px){.paper{padding:34px 22px 40px;margin:18px 12px 40px}}
-  @media(max-width:640px){.bar{font-size:8px;padding:20px 12px 0;gap:8px}.bar a{white-space:nowrap}}
+  body{background:var(--soft)}
+  .sheet{max-width:820px;margin:24px auto 48px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:44px 52px;font-size:14px;line-height:1.5}
+  .sheet h1{font-size:30px}
+  .title{font-size:15px;font-weight:700;color:var(--accent);margin-top:4px}
+  .contact{display:flex;flex-wrap:wrap;gap:2px 16px;margin-top:8px;font-size:13px;color:var(--muted);list-style:none}
+  .contact a{color:var(--ink);text-decoration:none}
+  .sheet h2{font-size:12px;text-transform:uppercase;letter-spacing:.09em;color:var(--accent);border-bottom:1px solid var(--line);padding-bottom:4px;margin:20px 0 9px}
+  .sheet h3{font-size:14px}
+  .job{display:flex;justify-content:space-between;gap:4px 16px;flex-wrap:wrap;margin-bottom:5px}
+  .job span{color:var(--muted);font-size:13px;white-space:nowrap}
+  .item{margin-bottom:8px}
+  .item p{color:#2b3447}
+  .item p a{white-space:nowrap}
+  .sheet ul.dots{padding-left:18px}
+  .skill{margin-bottom:2px}
+  .foot-actions{display:flex;justify-content:center;margin-bottom:40px}
+  @media(max-width:600px){
+    .sheet{margin:0;border:0;border-radius:0;padding:26px 18px 34px}
+    .job span{white-space:normal}
+  }
   @media print{
-    body{background:#fff}.bar{display:none}
-    .paper{margin:0;padding:0;max-width:none}
-    @page{margin:16mm}
+    @page{size:A4;margin:11mm 13mm}
+    body{background:#fff}
+    .top,.foot-actions{display:none}
+    .sheet{max-width:none;margin:0;border:0;border-radius:0;padding:0;font-size:9.6pt;line-height:1.42}
+    .sheet h1{font-size:21pt}
+    .title{font-size:11pt}
+    .contact{font-size:8.8pt;gap:0 12px;margin-top:5px}
+    .sheet h2{font-size:8.6pt;margin:11px 0 6px;padding-bottom:2px}
+    .sheet h3{font-size:9.8pt}
+    .job{margin-bottom:3px}
+    .job span{font-size:8.8pt}
+    .item{margin-bottom:4px}
+    a{color:inherit}
   }
 </style>
 </head>
-<body data-scenery="day">
-<div class="bar"><a href="links.html" data-i18n="back">&lt; BACK</a><div class="tools"><div class="seg styleseg"><button type="button" data-style="pixel" data-i18n="st_pixel">PIXEL</button><button type="button" data-style="parallax" data-i18n="st_para">PARALLAX</button></div><div class="seg langseg"></div></div><button onclick="window.print()" data-i18n="print">PRINT / SAVE PDF</button></div>
-<main class="paper">
-  <h1>Nadyrkhan Shyntemir</h1>
-  <p class="role" data-i18n="cv_role">FDE / SWE / AI RESEARCHER<br>CYBERSECURITY GRADUATE / RESERVE ARMY OFFICER</p>
-  <p data-i18n="cv_where" style="margin-bottom:14px">Almaty, Kazakhstan &middot; born 2006 (20 y.o.)</p>
-  <div class="contacts">
-    <a href="https://github.com/imlostfromlight">github.com/imlostfromlight</a>
-    <a href="https://www.linkedin.com/in/shyntemir-nadyrkhan-625908253">LinkedIn</a>
-    <a href="https://t.me/ImShanti">Telegram @ImShanti</a>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html" data-i18n="back">← Portfolio</a>
+  <div class="langs"></div>
+  <a class="btn sm" data-cv href="Shyntemir-Nadyrkhan-CV.pdf" download data-i18n="dl">Download PDF</a>
+</div></header>
+
+<main class="sheet">
+  <h1>Shyntemir Nadyrkhan</h1>
+  <p class="title" data-i18n="title">Full-Stack Engineer · Forward Deployed Engineer · AI</p>
+  <ul class="contact">
+    <li data-i18n="where">Almaty, Kazakhstan · born 2006</li>
+    <li>Telegram: <a href="https://t.me/ImShanti">t.me/ImShanti</a></li>
+    <li><a href="https://www.linkedin.com/in/shyntemir-nadyrkhan-625908253">linkedin.com/in/shyntemir-nadyrkhan-625908253</a></li>
+    <li><a href="https://github.com/imlostfromlight">github.com/imlostfromlight</a></li>
+    <li><a href="https://imlostfromlight.github.io">imlostfromlight.github.io</a></li>
+  </ul>
+
+  <h2 data-i18n="h_sum">Summary</h2>
+  <p data-i18n="sum">Full-stack engineer with 4+ years of corporate software development. I build web products and AI features with Python (Django, FastAPI) and React / TypeScript, from the first talk with the customer to a working release. Cybersecurity graduate of Astana IT University, reserve army officer, winner of 4 hackathon awards.</p>
+
+  <h2 data-i18n="h_exp">Experience</h2>
+  <div class="job"><h3>Full Stack Engineer · truemasters.kz</h3><span data-i18n="w1">Full-time · Jun 2026 — present</span></div>
+  <div class="job"><h3 data-i18n="j2">Forward Deployed Engineer · Self-employed</h3><span data-i18n="w2">Dec 2024 — present</span></div>
+  <div class="job"><h3>Full Stack Engineer · Oysyn</h3><span data-i18n="w3">Part-time, Astana · Dec 2023 — Dec 2024</span></div>
+
+  <h2 data-i18n="h_proj">Projects</h2>
+  <div class="item">
+    <h3 data-i18n="pk_h">Polka.ai — 1st place, AIESEC 2026 (team project)</h3>
+    <p data-i18n="pk">Recommends new products for each store and forecasts their sales. On the synthetic case data: forecast error 1.57× against 2.61× for the baseline, failed placements 7% against 37%. Python, machine learning.</p>
+  </div>
+  <div class="item">
+    <h3>Deepfake Image Detector</h3>
+    <p data-i18n="deep">Detects AI-generated and manipulated faces in images, documents and live video, with heatmaps. PyTorch, CLIP + LoRA, Django, React.</p>
+  </div>
+  <div class="item">
+    <h3>OneContract</h3>
+    <p data-i18n="one">Contracts and e-signature platform: ECP / SIGEX digital signature, SMS codes, AI summaries of documents. Django, LLM. Private repository.</p>
+  </div>
+  <div class="item">
+    <h3>Event Manager</h3>
+    <p data-i18n="ev">Event registration with QR tickets, organizer dashboards and Excel export. React, Django REST, Celery.</p>
+  </div>
+  <div class="item">
+    <h3>Sales Forecast · ARP Guard</h3>
+    <p data-i18n="sf">Sales forecasting dashboard with holidays and what-if scenarios (FastAPI, React, scikit-learn). Real-time ARP spoofing detection in a local network (Scapy, FastAPI, React).</p>
   </div>
 
-  <h2 data-i18n="cv_exp">Experience</h2>
-  <ul>
-    <li class="row"><b>Full Stack Engineer - truemasters.kz</b><span class="when" data-i18n="cv_w1">Full-time, Jun 2026 - present</span></li>
-    <li class="row"><b data-i18n="cv_j2">Forward Deployed Engineer - self-employed</b><span class="when" data-i18n="cv_w2">Dec 2024 - present</span></li>
-    <li class="row"><b>Full Stack Engineer - Oysyn</b><span class="when" data-i18n="cv_w3">Part-time, Dec 2023 - Dec 2024, Astana</span></li>
-  </ul>
-  <p data-i18n="cv_sum">4+ years of corporate software development. Member of the school olympiad programming team.</p>
+  <h2 data-i18n="h_skills">Skills</h2>
+  <p class="skill"><b>Backend:</b> Python, Django, FastAPI, Node.js, REST API, SQL</p>
+  <p class="skill"><b>Frontend:</b> JavaScript, TypeScript, React, Tailwind CSS, HTML / CSS</p>
+  <p class="skill"><b>AI / ML:</b> <span data-i18n="ai">PyTorch, scikit-learn, Transformers, LLM applications</span></p>
+  <p class="skill"><b data-i18n="k_data">Data &amp; tools:</b> PostgreSQL, MongoDB, Docker, Git, Flutter, Dart, MQTT</p>
+  <p class="skill"><b data-i18n="k_sec">Security:</b> <span data-i18n="sec">penetration testing, Nmap, Scapy, Wazuh</span></p>
 
-  <h2 data-i18n="cv_edu">Education</h2>
-  <ul>
-    <li class="row"><b>AITU - Astana IT University</b><span class="when" data-i18n="cv_aitu">Diploma in Cybersecurity</span></li>
-    <li class="row"><b data-i18n="sch_name">NSPhM</b><span class="when" data-i18n="school">School</span></li>
-  </ul>
-
-  <h2 data-i18n="cv_hack">Hackathons</h2>
-  <ul>
-    <li data-i18n="cv_h1">AIESEC 2026 - 1st place (Polka.ai)</li>
-    <li data-i18n="cv_h2">Decentrathon 2025 - 2nd place</li>
-    <li data-i18n="cv_h3">GameDev vs GovTech Hackathon (Terricon Valley), 2022 - 1st place</li>
-    <li data-i18n="cv_h4">SU Game Jam 2021, Satpayev University - Best Junior Team</li>
+  <h2 data-i18n="h_ach">Achievements</h2>
+  <ul class="dots">
+    <li data-i18n="a1">AIESEC hackathon — 1st place, 2026</li>
+    <li data-i18n="a2">Decentrathon — 2nd place, 2025</li>
+    <li data-i18n="a3">GameDev vs GovTech, Terricon Valley — 1st place, 2022</li>
+    <li data-i18n="a4">SU Game Jam, Satpayev University — Best Junior Team, 2021</li>
   </ul>
 
-  <h2 data-i18n="cv_proj">Selected projects</h2>
-  <ul>
-    <li><a href="https://github.com/imlostfromlight/polka_ai">Polka.ai</a> - <span data-i18n="p_polka">ML for retail: product placement per store and sales forecasting, AIESEC 2026 winner</span></li>
-    <li><a href="https://github.com/imlostfromlight/onecontract">OneContract</a> - <span data-i18n="p_one">e-signature and contracts platform (Django, ECP / SIGEX, SMS OTP, AI summaries)</span></li>
-    <li><a href="https://github.com/imlostfromlight/Deepfake-image-detector" data-i18n="p_deep">Deepfake Image Detector</a></li>
-    <li><a href="https://github.com/imlostfromlight/ARP_Guard">ARP Guard</a> - <span data-i18n="p_arp">ARP spoofing detection</span></li>
-    <li><a href="https://github.com/imlostfromlight/Detection-of-malicious-QR-codes" data-i18n="p_qr">Malicious QR code detection</a></li>
-  </ul>
-
-  <h2 data-i18n="cv_skills">Skills</h2>
-  <p data-i18n="cv_skills_p">Python, Django, REST APIs, JavaScript, TypeScript, HTML/CSS, Dart, SQL, AI / ML, LLM apps, pentesting, Git.</p>
-
-  <h2 data-i18n="cv_other">Other</h2>
-  <p data-i18n="cv_other_p">Reserve army officer. Football 10+ years, martial arts 5 years. Film producer, actor, singer.</p>
+  <h2 data-i18n="h_edu">Education</h2>
+  <p class="skill" data-i18n="e1"><b>Astana IT University</b> — Diploma in Cybersecurity</p>
+  <p class="skill" data-i18n="e2"><b>NSPhM school</b> — member of the olympiad programming team</p>
 </main>
-<script src="i18n.js?v=1"></script>
-<script src="para.js?v=2"></script>
+
+<div class="foot-actions"><a class="btn" data-cv href="Shyntemir-Nadyrkhan-CV.pdf" download data-i18n="dl">Download PDF</a></div>
+
+<script>
+window.DICT = {
+  ru: {
+    _title: 'Shyntemir Nadyrkhan — резюме',
+    back: '← Портфолио', dl: 'Скачать PDF',
+    title: 'Full-Stack Engineer · Forward Deployed Engineer · AI',
+    where: 'Алматы, Казахстан · 2006 г.р.',
+    h_sum: 'О себе',
+    sum: 'Full-stack разработчик, 4+ года корпоративной разработки. Делаю веб-продукты и AI-функции на Python (Django, FastAPI) и React / TypeScript — от первого разговора с клиентом до работающего релиза. Выпускник Astana IT University по кибербезопасности, офицер запаса, 4 награды на хакатонах.',
+    h_exp: 'Опыт работы',
+    w1: 'Полная занятость · июнь 2026 — сейчас', j2: 'Forward Deployed Engineer · самозанятость', w2: 'дек 2024 — сейчас', w3: 'Частичная занятость, Астана · дек 2023 — дек 2024',
+    h_proj: 'Проекты',
+    pk_h: 'Polka.ai — 1 место, AIESEC 2026 (командный проект)',
+    pk: 'Подбирает новые товары для каждого магазина и прогнозирует продажи. На синтетических данных кейса: ошибка прогноза 1,57× против 2,61× у базового решения, неудачных постановок 7% против 37%. Python, машинное обучение.',
+    deep: 'Находит сгенерированные и изменённые лица на фото, в документах и живом видео, показывает тепловые карты. PyTorch, CLIP + LoRA, Django, React.',
+    one: 'Платформа договоров и электронной подписи: ЭЦП (SIGEX), SMS-коды, AI-резюме документов. Django, LLM. Закрытый репозиторий.',
+    ev: 'Регистрация на мероприятия с QR-билетами, панель организатора и выгрузка в Excel. React, Django REST, Celery.',
+    sf: 'Дашборд прогноза продаж с праздниками и сценариями «что если» (FastAPI, React, scikit-learn). Обнаружение ARP-спуфинга в локальной сети в реальном времени (Scapy, FastAPI, React).',
+    h_skills: 'Навыки', ai: 'PyTorch, scikit-learn, Transformers, LLM-приложения', k_data: 'Данные и инструменты:', k_sec: 'Безопасность:', sec: 'пентест, Nmap, Scapy, Wazuh',
+    h_ach: 'Достижения',
+    a1: 'Хакатон AIESEC — 1 место, 2026', a2: 'Decentrathon — 2 место, 2025', a3: 'GameDev vs GovTech, Terricon Valley — 1 место, 2022', a4: 'SU Game Jam, Satpayev University — лучшая junior-команда, 2021',
+    h_edu: 'Образование',
+    e1: '<b>Astana IT University</b> — диплом по кибербезопасности',
+    e2: '<b>РФМШ</b> — команда по олимпиадному программированию'
+  },
+  kz: {
+    _title: 'Shyntemir Nadyrkhan — түйіндеме',
+    back: '← Портфолио', dl: 'PDF жүктеу',
+    title: 'Full-Stack Engineer · Forward Deployed Engineer · AI',
+    where: 'Алматы, Қазақстан · 2006 ж.т.',
+    h_sum: 'Өзім туралы',
+    sum: 'Full-stack әзірлеуші, 4+ жыл корпоративтік әзірлеу. Python (Django, FastAPI) және React / TypeScript арқылы веб-өнімдер мен AI функцияларын жасаймын — клиентпен алғашқы әңгімеден жұмыс істейтін релизге дейін. Astana IT University киберқауіпсіздік түлегі, запастағы офицер, 4 хакатон марапаты.',
+    h_exp: 'Жұмыс тәжірибесі',
+    w1: 'Толық жұмыс күні · маусым 2026 — қазір', j2: 'Forward Deployed Engineer · өз бетімен', w2: 'желт. 2024 — қазір', w3: 'Жартылай жұмыс күні, Астана · желт. 2023 — желт. 2024',
+    h_proj: 'Жобалар',
+    pk_h: 'Polka.ai — 1-орын, AIESEC 2026 (командалық жоба)',
+    pk: 'Әр дүкенге жаңа тауар таңдап, сатылымын болжайды. Кейстің синтетикалық деректерінде: болжам қатесі базалық шешімдегі 2,61×-ке қарсы 1,57×, сәтсіз орналастыру 37%-ға қарсы 7%. Python, машиналық оқыту.',
+    deep: 'Фотодағы, құжаттағы және тікелей бейнедегі жасанды немесе өзгертілген беттерді табады, жылу картасын көрсетеді. PyTorch, CLIP + LoRA, Django, React.',
+    one: 'Шарттар мен электрондық қолтаңба платформасы: ЭЦҚ (SIGEX), SMS кодтар, құжаттың AI түйіндемесі. Django, LLM. Жабық репозиторий.',
+    ev: 'QR билеттері бар іс-шараға тіркелу, ұйымдастырушы панелі және Excel-ге шығару. React, Django REST, Celery.',
+    sf: 'Мерекелер мен «егер ... болса» сценарийлері бар сатылым болжамы (FastAPI, React, scikit-learn). Жергілікті желідегі ARP-спуфингті нақты уақытта анықтау (Scapy, FastAPI, React).',
+    h_skills: 'Дағдылар', ai: 'PyTorch, scikit-learn, Transformers, LLM қосымшалары', k_data: 'Деректер мен құралдар:', k_sec: 'Қауіпсіздік:', sec: 'пентест, Nmap, Scapy, Wazuh',
+    h_ach: 'Жетістіктер',
+    a1: 'AIESEC хакатоны — 1-орын, 2026', a2: 'Decentrathon — 2-орын, 2025', a3: 'GameDev vs GovTech, Terricon Valley — 1-орын, 2022', a4: 'SU Game Jam, Satpayev University — үздік жас команда, 2021',
+    h_edu: 'Білімі',
+    e1: '<b>Astana IT University</b> — киберқауіпсіздік дипломы',
+    e2: '<b>РФММ</b> — олимпиадалық бағдарламалау командасы'
+  }
+};
+</script>
+<script src="pro/pro.js?v=1"></script>
 </body>
 </html>

@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Сайты и CRM для бизнеса — Shyntemir Nadyrkhan, Алматы</title>
+<meta name="description" content="Сайт, который принимает заявки, и CRM под ваш процесс. Разработка в Алматы: лендинги, сайты компаний, CRM, интеграции.">
+<meta property="og:title" content="Сайты и CRM, в которых заявки не теряются">
+<meta property="og:description" content="Сайт принимает заявки, CRM показывает, кто и на каком этапе ими занят.">
+<meta property="og:url" content="https://imlostfromlight.github.io/services.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232348c9'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='15' font-weight='700' text-anchor='middle' fill='white'%3ESN%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="pro/pro.css?v=1">
+<style>
+  .hero{padding:72px 0 64px}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;align-items:center}
+  .hero h1{font-size:clamp(32px,4.4vw,50px)}
+
+  .crm{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 40px 70px -40px rgba(14,23,38,.45);overflow:hidden;font-size:12px;line-height:1.35}
+  .crm-bar{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);align-items:center}
+  .crm-bar i{width:9px;height:9px;border-radius:50%;background:#d8dde8}
+  .crm-bar b{margin-left:8px;font-size:12px}
+  .crm-body{display:grid;grid-template-columns:96px minmax(0,1fr)}
+  .crm-side{background:#f6f8fc;border-right:1px solid var(--line);padding:12px 8px}
+  .crm-side span{display:block;padding:7px 8px;border-radius:8px;color:var(--muted);font-weight:600}
+  .crm-side span.on{background:#e9eefc;color:var(--accent)}
+  .crm-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px}
+  .crm-col>b{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-bottom:8px}
+  .deal{border:1px solid var(--line);border-radius:10px;padding:9px;margin-bottom:8px}
+  .deal strong{display:block;font-size:12px}
+  .deal small{display:block;color:var(--muted);margin-top:3px;font-size:11px}
+  .deal em{display:inline-block;font-style:normal;font-weight:700;margin-top:6px;font-size:11px;background:#f1f3f8;border-radius:6px;padding:2px 7px}
+  .deal em.hot{background:#fff1e0;color:#a35a00}
+  .deal em.ok{background:#e4f6ea;color:#1c7a41}
+  .crm-note{padding:8px 14px;border-top:1px solid var(--line);color:var(--muted);font-size:11.5px}
+
+  .step b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;margin-bottom:14px}
+  .shot{padding:0;overflow:hidden}
+  .shot img{width:100%;height:auto;border-bottom:1px solid var(--line)}
+  .shot>div{padding:20px}
+  #work .lead{margin-bottom:28px}
+  details{border:1px solid var(--line);border-radius:14px;background:#fff;margin-bottom:12px;padding:0 20px}
+  summary{cursor:pointer;font-weight:700;padding:18px 0}
+  details p{margin:0 0 18px;color:var(--muted)}
+  .brief{max-width:640px;margin-top:28px}
+  .pick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .pick input{position:absolute;opacity:0;pointer-events:none}
+  .pick span{display:block;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:9px 18px;font-weight:700;font-size:14px;cursor:pointer}
+  .pick input:checked+span{background:#fff;color:#0e1726;border-color:#fff}
+  .pick input:focus-visible+span{outline:2px solid #8ea6ff;outline-offset:2px}
+  textarea{width:100%;min-height:110px;border:0;border-radius:14px;padding:14px 16px;font:inherit;color:#0e1726;resize:vertical;margin-bottom:14px}
+  .brief .actions{margin-top:0}
+  .brief .btn{border:0;cursor:pointer;font-family:inherit}
+  .brief small{display:block;margin-top:12px;opacity:.7}
+
+  @media(max-width:860px){
+    .hero{padding:40px 0 48px}
+    .hero .wrap{grid-template-columns:1fr;gap:32px}
+  }
+  @media(max-width:600px){
+    .crm-body{grid-template-columns:1fr}
+    .crm-side{display:none}
+    .crm-cols{gap:6px;padding:8px}
+    .deal{padding:7px}
+  }
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top">Shyntemir Nadyrkhan <small data-i18n="brand_sub">сайты и CRM</small></a>
+  <nav class="nav">
+    <a href="#services" data-i18n="n_serv">Услуги</a>
+    <a href="#example" data-i18n="n_ex">Пример CRM</a>
+    <a href="#process" data-i18n="n_proc">Этапы</a>
+    <a href="#faq" data-i18n="n_faq">Вопросы</a>
+  </nav>
+  <div class="langs"></div>
+  <a class="btn sm" href="#contact" data-i18n="top_cta">Обсудить проект</a>
+</div></header>
+
+<main id="top">
+
+<div class="hero"><div class="wrap">
+  <div>
+    <span class="badge"><i></i><span data-i18n="badge">Беру проекты · Алматы и удалённо</span></span>
+    <h1 data-i18n="h1">Сайты и CRM, в&nbsp;которых заявки не&nbsp;теряются</h1>
+    <p class="lead" data-i18n="lead">Делаю сайт, который принимает заявки, и CRM под ваш процесс: видно, кто взял клиента, на каком он этапе и чем всё закончилось.</p>
+    <div class="actions">
+      <a class="btn" href="#contact" data-i18n="cta1">Обсудить в Telegram</a>
+      <a class="btn ghost" href="#example" data-i18n="cta2">Пример CRM</a>
+    </div>
+  </div>
+
+  <div class="crm" id="example">
+    <div class="crm-bar"><i></i><i></i><i></i><b data-i18n="crm_title">CRM · Заявки</b></div>
+    <div class="crm-body">
+      <div class="crm-side">
+        <span class="on" data-i18n="s_leads">Заявки</span>
+        <span data-i18n="s_clients">Клиенты</span>
+        <span data-i18n="s_tasks">Задачи</span>
+        <span data-i18n="s_reports">Отчёты</span>
+      </div>
+      <div class="crm-cols">
+        <div class="crm-col">
+          <b><span data-i18n="c_new">Новые</span><span>2</span></b>
+          <div class="deal"><strong data-i18n="d1">Заявка с сайта</strong><small data-i18n="d1s">Ремонт офиса</small><em class="hot" data-i18n="d1t">Позвонить сегодня</em></div>
+          <div class="deal"><strong data-i18n="d2">Звонок</strong><small data-i18n="d2s">Оптовый заказ</small><em data-i18n="d2t">Без менеджера</em></div>
+        </div>
+        <div class="crm-col">
+          <b><span data-i18n="c_work">В работе</span><span>2</span></b>
+          <div class="deal"><strong data-i18n="d3">Мебель на заказ</strong><small data-i18n="d3s">Менеджер: Д.</small><em data-i18n="d3t">Замер в четверг</em></div>
+          <div class="deal"><strong data-i18n="d4">Абонемент</strong><small data-i18n="d4s">Менеджер: А.</small><em class="hot" data-i18n="d4t">Ждёт счёт</em></div>
+        </div>
+        <div class="crm-col">
+          <b><span data-i18n="c_paid">Оплачено</span><span>1</span></b>
+          <div class="deal"><strong data-i18n="d5">Монтаж вывески</strong><small data-i18n="d3s">Менеджер: Д.</small><em class="ok" data-i18n="d5t">Закрыто</em></div>
+        </div>
+      </div>
+    </div>
+    <div class="crm-note" data-i18n="crm_note">Демо-интерфейс, данные вымышленные.</div>
+  </div>
+</div></div>
+
+<section class="soft"><div class="wrap">
+  <h2 data-i18n="h_pain">Знакомо?</h2>
+  <div class="grid g4">
+    <div class="card"><h3 data-i18n="p1">Заявки разбросаны</h3><p data-i18n="p1t">Часть в чатах, часть в звонках, часть в тетради. Про кого-то забыли.</p></div>
+    <div class="card"><h3 data-i18n="p2">Непонятно, кто отвечает</h3><p data-i18n="p2t">Клиенту пишут двое или не пишет никто.</p></div>
+    <div class="card"><h3 data-i18n="p3">Отчёт собирают вручную</h3><p data-i18n="p3t">Вечер уходит на Excel, а цифры всё равно не сходятся.</p></div>
+    <div class="card"><h3 data-i18n="p4">Сайт есть, заявок не видно</h3><p data-i18n="p4t">Форма шлёт письмо в почту, которую никто не открывает.</p></div>
+  </div>
+</div></section>
+
+<section id="services"><div class="wrap">
+  <h2 data-i18n="h_serv">Что делаю</h2>
+  <div class="grid g2">
+    <article class="card"><h3 data-i18n="v1">Сайты</h3><p data-i18n="v1t">Лендинг, сайт компании или каталог. Понятный на телефоне, с формой заявки.</p></article>
+    <article class="card"><h3 data-i18n="v2">CRM и внутренние системы</h3><p data-i18n="v2t">Заявки, этапы, роли сотрудников, отчёты. Под то, как вы работаете на самом деле.</p></article>
+    <article class="card"><h3 data-i18n="v3">Интеграции и автоматизация</h3><p data-i18n="v3t">Заявка с сайта сразу попадает в CRM, приходит уведомление в Telegram, данные выгружаются в Excel.</p></article>
+    <article class="card"><h3 data-i18n="v4">AI-функции</h3><p data-i18n="v4t">Разбор документов, подсказки и прогнозы там, где они экономят время.</p></article>
+  </div>
+</div></section>
+
+<section id="process" class="soft"><div class="wrap">
+  <h2 data-i18n="h_proc">Как идёт работа</h2>
+  <div class="grid g4">
+    <div class="card step"><b>1</b><h3 data-i18n="r1">Разговор</h3><p data-i18n="r1t">Вы рассказываете, как сейчас приходят и обрабатываются заявки.</p></div>
+    <div class="card step"><b>2</b><h3 data-i18n="r2">План и оценка</h3><p data-i18n="r2t">Что входит, сколько стоит и когда будет готово — до начала работы.</p></div>
+    <div class="card step"><b>3</b><h3 data-i18n="r3">Разработка</h3><p data-i18n="r3t">Показываю рабочие версии по ходу, вы правите сразу, а не в конце.</p></div>
+    <div class="card step"><b>4</b><h3 data-i18n="r4">Запуск</h3><p data-i18n="r4t">Публикую, переношу данные и показываю команде, как пользоваться.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 data-i18n="h_why">Почему со мной</h2>
+  <ul class="rows">
+    <li><span class="k" data-i18n="y1k">Напрямую</span><div><h3 data-i18n="y1">Вы говорите с тем, кто пишет код</h3><p data-i18n="y1t">Без менеджеров и пересказов.</p></div></li>
+    <li><span class="k" data-i18n="y2k">Опыт</span><div><h3 data-i18n="y2">4+ года корпоративной разработки</h3><p data-i18n="y2t">Full-Stack и Forward Deployed Engineer: от задачи клиента до релиза.</p></div></li>
+    <li><span class="k" data-i18n="y3k">Безопасность</span><div><h3 data-i18n="y3">Диплом по кибербезопасности</h3><p data-i18n="y3t">Astana IT University. Доступы и данные клиентов продумываю с самого начала.</p></div></li>
+    <li><span class="k" data-i18n="y4k">Результат</span><div><h3 data-i18n="y4">1 место на AIESEC 2026</h3><p data-i18n="y4t">С командой сделали подсказчик для торговых представителей.</p></div></li>
+  </ul>
+</div></section>
+
+<section id="work" class="soft"><div class="wrap">
+  <h2 data-i18n="h_work">Мои проекты</h2>
+  <p class="lead" data-i18n="work_note">Это мои собственные и командные разработки, а не заказы клиентов — по ним видно, что я умею.</p>
+  <div class="grid g3">
+    <article class="card shot">
+      <img src="pro/polka.jpg" width="1120" height="700" loading="lazy" alt="Polka.ai">
+      <div><h3>Polka.ai</h3><p data-i18n="m1">Подбор товаров для магазинов с прогнозом продаж.</p><div class="links"><a href="https://polka-ai.pages.dev/" target="_blank" rel="noopener" data-i18n="demo">Открыть демо ↗</a></div></div>
+    </article>
+    <article class="card">
+      <h3>Event Manager</h3>
+      <p data-i18n="m2">Регистрация на мероприятия, QR-билеты, панель организатора и выгрузка в Excel.</p>
+      <div class="links"><a href="https://github.com/imlostfromlight/event_manager" target="_blank" rel="noopener" data-i18n="code">Код ↗</a></div>
+    </article>
+    <article class="card">
+      <h3>Sales Forecast</h3>
+      <p data-i18n="m3">Дашборд прогноза продаж с учётом праздников и сценариями «что если».</p>
+      <div class="links"><a href="https://github.com/imlostfromlight/sales_forecast" target="_blank" rel="noopener" data-i18n="code">Код ↗</a></div>
+    </article>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <h2 data-i18n="h_faq">Частые вопросы</h2>
+  <details><summary data-i18n="q1">Сколько стоит?</summary><p data-i18n="a1">Зависит от объёма. После пары вопросов о вашей задаче даю оценку, и только потом начинаем.</p></details>
+  <details><summary data-i18n="q2">Сколько по времени?</summary><p data-i18n="a2">Срок называю вместе с оценкой, до начала работы.</p></details>
+  <details><summary data-i18n="q3">Что нужно от меня?</summary><p data-i18n="a3">Рассказать, как вы работаете сейчас, и дать тексты, фото или таблицы, если они есть.</p></details>
+  <details><summary data-i18n="q4">Сайт уже есть, нужна только CRM. Возьмёте?</summary><p data-i18n="a4">Да. Подключу форму вашего сайта к CRM, если к нему есть доступ.</p></details>
+</div></section>
+
+<section id="contact" class="cta"><div class="wrap">
+  <h2 data-i18n="h_contact">Расскажите, что нужно</h2>
+  <p class="lead" data-i18n="c_lead">Выберите, что интересует, опишите в двух словах — откроется Telegram с готовым сообщением.</p>
+  <form class="brief" id="brief">
+    <div class="pick">
+      <label><input type="radio" name="what" value="site" checked><span data-i18n="o_site">Сайт</span></label>
+      <label><input type="radio" name="what" value="crm"><span>CRM</span></label>
+      <label><input type="radio" name="what" value="both"><span data-i18n="o_both">Сайт + CRM</span></label>
+    </div>
+    <textarea id="task" maxlength="600" data-ph="ph" placeholder="Чем занимается ваш бизнес и что хотите улучшить"></textarea>
+    <div class="actions"><button class="btn" type="submit" data-i18n="send">Открыть в Telegram</button></div>
+    <small data-i18n="note">Здесь ничего не сохраняется. Сообщение уйдёт, только когда вы сами нажмёте «Отправить» в Telegram.</small>
+  </form>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 Shyntemir Nadyrkhan</span>
+  <span><a href="https://t.me/ImShanti" target="_blank" rel="noopener">Telegram</a><a href="https://www.linkedin.com/in/shyntemir-nadyrkhan-625908253" target="_blank" rel="noopener">LinkedIn</a></span>
+</div></footer>
+
+<script>
+window.DICT = {
+  en: {
+    _title: 'Websites and CRM for business — Shyntemir Nadyrkhan, Almaty',
+    brand_sub: 'websites & CRM', n_serv: 'Services', n_ex: 'CRM example', n_proc: 'Process', n_faq: 'FAQ', top_cta: 'Discuss a project',
+    badge: 'Taking projects · Almaty and remote',
+    h1: 'Websites and CRMs where leads don’t get lost',
+    lead: 'I build a website that collects requests and a CRM that fits your process: you see who took the client, what stage they are at and how it ended.',
+    cta1: 'Discuss on Telegram', cta2: 'CRM example',
+    crm_title: 'CRM · Requests', s_leads: 'Requests', s_clients: 'Clients', s_tasks: 'Tasks', s_reports: 'Reports',
+    c_new: 'New', c_work: 'In progress', c_paid: 'Paid',
+    d1: 'Website request', d1s: 'Office renovation', d1t: 'Call today', d2: 'Phone call', d2s: 'Wholesale order', d2t: 'No manager',
+    d3: 'Custom furniture', d3s: 'Manager: D.', d3t: 'Visit Thursday', d4: 'Membership', d4s: 'Manager: A.', d4t: 'Needs invoice', d5: 'Sign installation', d5t: 'Closed',
+    crm_note: 'Demo interface, the data is made up.',
+    h_pain: 'Sounds familiar?',
+    p1: 'Requests are scattered', p1t: 'Some in chats, some in calls, some in a notebook. Someone got forgotten.',
+    p2: 'Nobody knows who is on it', p2t: 'Two people write to the client, or nobody does.',
+    p3: 'Reports are built by hand', p3t: 'An evening goes into Excel and the numbers still don’t match.',
+    p4: 'A website, but no visible leads', p4t: 'The form sends mail to an inbox nobody opens.',
+    h_serv: 'What I build',
+    v1: 'Websites', v1t: 'Landing page, company site or catalogue. Clear on a phone, with a request form.',
+    v2: 'CRM and internal systems', v2t: 'Requests, stages, staff roles, reports. Shaped around how you actually work.',
+    v3: 'Integrations and automation', v3t: 'A website request lands in the CRM, a Telegram notification arrives, data exports to Excel.',
+    v4: 'AI features', v4t: 'Document parsing, suggestions and forecasts where they save time.',
+    h_proc: 'How we work',
+    r1: 'Talk', r1t: 'You explain how requests come in and get handled today.',
+    r2: 'Plan and estimate', r2t: 'Scope, price and date — before any work starts.',
+    r3: 'Build', r3t: 'I show working versions along the way, so you correct things early.',
+    r4: 'Launch', r4t: 'I publish it, move your data and show the team how to use it.',
+    h_why: 'Why me',
+    y1k: 'Direct', y1: 'You talk to the person writing the code', y1t: 'No managers in between.',
+    y2k: 'Experience', y2: '4+ years of corporate software development', y2t: 'Full-Stack and Forward Deployed Engineer: from the client’s problem to the release.',
+    y3k: 'Security', y3: 'A diploma in Cybersecurity', y3t: 'Astana IT University. Access and client data are planned from the start.',
+    y4k: 'Result', y4: '1st place at AIESEC 2026', y4t: 'Our team built a recommender for sales representatives.',
+    h_work: 'My projects', work_note: 'These are my own and team projects, not client orders — they show what I can do.',
+    m1: 'Product recommendations for stores with a sales forecast.',
+    m2: 'Event registration, QR tickets, organizer dashboard and Excel export.',
+    m3: 'Sales forecasting dashboard with holidays and what-if scenarios.',
+    demo: 'Live demo ↗', code: 'Code ↗',
+    h_faq: 'FAQ',
+    q1: 'How much does it cost?', a1: 'It depends on the scope. After a few questions about your task I give an estimate, and only then we start.',
+    q2: 'How long does it take?', a2: 'You get the timeline together with the estimate, before work starts.',
+    q3: 'What do you need from me?', a3: 'Tell me how you work today and share texts, photos or spreadsheets if you have them.',
+    q4: 'I already have a website and only need a CRM. Will you take it?', a4: 'Yes. I will connect your site’s form to the CRM, if there is access to the site.',
+    h_contact: 'Tell me what you need', c_lead: 'Pick what you are after, describe it in a sentence — Telegram opens with the message ready.',
+    o_site: 'Website', o_both: 'Website + CRM', ph: 'What your business does and what you want to improve', send: 'Open in Telegram',
+    note: 'Nothing is stored here. The message is sent only when you press Send in Telegram.'
+  },
+  kz: {
+    _title: 'Бизнеске арналған сайт пен CRM — Shyntemir Nadyrkhan, Алматы',
+    brand_sub: 'сайт пен CRM', n_serv: 'Қызметтер', n_ex: 'CRM үлгісі', n_proc: 'Кезеңдер', n_faq: 'Сұрақтар', top_cta: 'Жобаны талқылау',
+    badge: 'Жоба қабылдаймын · Алматы және қашықтан',
+    h1: 'Өтінім жоғалмайтын сайт пен CRM',
+    lead: 'Өтінім қабылдайтын сайт пен сіздің процесіңізге сай CRM жасаймын: клиентті кім алғаны, ол қай кезеңде екені және немен аяқталғаны көрініп тұрады.',
+    cta1: 'Telegram-да талқылау', cta2: 'CRM үлгісі',
+    crm_title: 'CRM · Өтінімдер', s_leads: 'Өтінімдер', s_clients: 'Клиенттер', s_tasks: 'Тапсырмалар', s_reports: 'Есептер',
+    c_new: 'Жаңа', c_work: 'Жұмыста', c_paid: 'Төленді',
+    d1: 'Сайттан өтінім', d1s: 'Кеңсе жөндеу', d1t: 'Бүгін қоңырау', d2: 'Қоңырау', d2s: 'Көтерме тапсырыс', d2t: 'Менеджерсіз',
+    d3: 'Тапсырыспен жиһаз', d3s: 'Менеджер: Д.', d3t: 'Бейсенбіде өлшеу', d4: 'Абонемент', d4s: 'Менеджер: А.', d4t: 'Шот күтуде', d5: 'Маңдайша орнату', d5t: 'Жабылды',
+    crm_note: 'Демо интерфейс, деректер ойдан алынған.',
+    h_pain: 'Таныс па?',
+    p1: 'Өтінімдер шашылып жатыр', p1t: 'Біразы чатта, біразы қоңырауда, біразы дәптерде. Біреуі ұмыт қалды.',
+    p2: 'Кім жауапты екені белгісіз', p2t: 'Клиентке екі адам жазады немесе ешкім жазбайды.',
+    p3: 'Есеп қолмен жиналады', p3t: 'Бір кеш Excel-ге кетеді, сандар бәрібір сәйкес келмейді.',
+    p4: 'Сайт бар, өтінім көрінбейді', p4t: 'Форма хатты ешкім ашпайтын поштаға жібереді.',
+    h_serv: 'Не жасаймын',
+    v1: 'Сайттар', v1t: 'Лендинг, компания сайты немесе каталог. Телефонда ыңғайлы, өтінім формасы бар.',
+    v2: 'CRM және ішкі жүйелер', v2t: 'Өтінімдер, кезеңдер, қызметкер рөлдері, есептер. Нақты жұмыс тәртібіңізге сай.',
+    v3: 'Интеграция және автоматтандыру', v3t: 'Сайттағы өтінім бірден CRM-ге түседі, Telegram-ға хабарлама келеді, деректер Excel-ге шығады.',
+    v4: 'AI функциялары', v4t: 'Уақыт үнемдейтін жерде құжат талдау, кеңес пен болжам.',
+    h_proc: 'Жұмыс қалай жүреді',
+    r1: 'Әңгіме', r1t: 'Өтінімдер қазір қалай келіп, қалай өңделетінін айтасыз.',
+    r2: 'Жоспар мен баға', r2t: 'Не кіреді, қанша тұрады, қашан дайын болады — жұмыс басталғанға дейін.',
+    r3: 'Әзірлеу', r3t: 'Жұмыс істейтін нұсқаларды барысында көрсетемін, түзетуді соңында емес, бірден айтасыз.',
+    r4: 'Іске қосу', r4t: 'Жариялаймын, деректерді көшіремін және командаға қолдануды көрсетемін.',
+    h_why: 'Неге мен',
+    y1k: 'Тікелей', y1: 'Код жазатын адаммен сөйлесесіз', y1t: 'Арада менеджер жоқ.',
+    y2k: 'Тәжірибе', y2: '4+ жыл корпоративтік әзірлеу', y2t: 'Full-Stack және Forward Deployed Engineer: клиент мәселесінен релизге дейін.',
+    y3k: 'Қауіпсіздік', y3: 'Киберқауіпсіздік дипломы', y3t: 'Astana IT University. Қолжетімділік пен клиент деректерін басынан ойластырамын.',
+    y4k: 'Нәтиже', y4: 'AIESEC 2026 — 1-орын', y4t: 'Командамен сауда өкілдеріне арналған көмекші жасадық.',
+    h_work: 'Жобаларым', work_note: 'Бұл клиент тапсырысы емес, өзімнің және командалық жобаларым — не істей алатыным көрінеді.',
+    m1: 'Дүкенге тауар таңдау және сатылым болжамы.',
+    m2: 'Іс-шараға тіркелу, QR билет, ұйымдастырушы панелі және Excel-ге шығару.',
+    m3: 'Мерекелер мен «егер ... болса» сценарийлері бар сатылым болжамы.',
+    demo: 'Демоны ашу ↗', code: 'Код ↗',
+    h_faq: 'Жиі қойылатын сұрақтар',
+    q1: 'Қанша тұрады?', a1: 'Көлеміне байланысты. Міндетіңіз туралы бірнеше сұрақтан кейін бағасын айтамын, содан кейін ғана бастаймыз.',
+    q2: 'Қанша уақыт алады?', a2: 'Мерзімді бағамен бірге, жұмыс басталғанға дейін айтамын.',
+    q3: 'Менен не керек?', a3: 'Қазір қалай жұмыс істейтініңізді айтып, мәтін, фото немесе кесте болса жіберіңіз.',
+    q4: 'Сайт бар, тек CRM керек. Аласыз ба?', a4: 'Иә. Сайтқа қолжетімділік болса, оның формасын CRM-ге қосамын.',
+    h_contact: 'Не керек екенін айтыңыз', c_lead: 'Қызықтыратынын таңдап, екі сөзбен сипаттаңыз — Telegram дайын хабарламамен ашылады.',
+    o_site: 'Сайт', o_both: 'Сайт + CRM', ph: 'Бизнесіңіз немен айналысады және нені жақсартқыңыз келеді', send: 'Telegram-да ашу',
+    note: 'Мұнда ештеңе сақталмайды. Хабарлама Telegram-да өзіңіз «Жіберу» басқанда ғана кетеді.'
+  }
+};
+
+document.getElementById('brief').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var lang = document.documentElement.lang;
+  var what = this.querySelector('input[name=what]:checked').value;
+  var t = {
+    ru: { hi: 'Здравствуйте! Интересует: ', site: 'сайт', crm: 'CRM', both: 'сайт и CRM', about: 'О задаче: ' },
+    en: { hi: 'Hello! I am interested in: ', site: 'a website', crm: 'a CRM', both: 'a website and a CRM', about: 'About the task: ' },
+    kk: { hi: 'Сәлеметсіз бе! Қызықтыратыны: ', site: 'сайт', crm: 'CRM', both: 'сайт пен CRM', about: 'Міндет туралы: ' }
+  };
+  var m = t[lang] || t.ru;
+  var task = document.getElementById('task').value.trim();
+  var text = m.hi + m[what] + '.' + (task ? '\n' + m.about + task : '');
+  window.open('https://t.me/ImShanti?text=' + encodeURIComponent(text), '_blank', 'noopener');
+});
+</script>
+<script src="pro/pro.js?v=1"></script>
+</body>
+</html>
