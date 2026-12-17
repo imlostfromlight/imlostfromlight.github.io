@@ -20,7 +20,7 @@
     els.forEach((el, i) => { el.innerHTML = d[el.dataset.i18n] ?? own[i]; });
     document.title = d._title || ownTitle;
     box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
-    document.querySelectorAll('[data-cv]').forEach(a => { a.href = 'Shyntemir-Nadyrkhan-CV' + (lang === 'ru' ? '-RU' : '') + '.pdf'; });
+    document.querySelectorAll('[data-cv]').forEach(a => { a.href = 'Shyntemir-Nadyrkhan-CV' + ({ ru: '-RU', kz: '-KZ' }[lang] || '') + '.pdf'; });
     document.querySelectorAll('[data-ph]').forEach(el => { el.placeholder = d[el.dataset.ph] ?? el.getAttribute('data-own'); });
   }
 
