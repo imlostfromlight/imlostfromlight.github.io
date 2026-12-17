@@ -23,6 +23,30 @@
   .stats b{display:block;font-size:clamp(24px,3vw,32px);letter-spacing:-.02em;line-height:1.1}
   .stats span{display:block;font-size:13.5px;color:var(--muted);margin-top:6px;line-height:1.45}
   .skills .chips{margin-top:0}
+  .card.pic{padding:0;overflow:hidden;display:flex;flex-direction:column}
+  .card.pic img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-bottom:1px solid var(--line)}
+  .card.pic > div{padding:24px}
+  .dark{background:#0b0d12;color:#e8ecf5}
+  .dark h2{color:#fff;margin-bottom:10px}
+  .dark .sub{color:#98a2b8;font-size:17px;margin-bottom:28px}
+  .dark .h2b{margin-top:72px}
+  .nda{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .dark .card,.pcard{background:#14171e;border:1px solid #232834;border-radius:18px}
+  .dark .card h3,.pcard h3{color:#fff}
+  .dark .card p,.pcard p{color:#a3adc0}
+  .dark .chips li{background:#1c2130;border-color:#2a3144;color:#b4bed2}
+  .prods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+  .pcard{overflow:hidden;display:flex;flex-direction:column}
+  .pcard img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-bottom:1px solid #232834}
+  .pbody{padding:26px;display:flex;flex-direction:column;flex:1}
+  .pbody h3{font-size:24px;margin-top:10px}
+  .pcard p{margin-top:10px;font-size:15px}
+  .pk{font:600 13px/1.3 ui-monospace,Consolas,monospace;letter-spacing:.06em;color:#8d98b0;text-transform:uppercase}
+  .pact{margin-top:auto;padding-top:22px}
+  .dark .btn{background:#6c8cff;border-color:#6c8cff;color:#0b0d12}
+  .dark .btn:hover{background:#8aa4ff;border-color:#8aa4ff}
+  @media(max-width:860px){.nda{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:600px){.nda,.prods{grid-template-columns:1fr}.pbody{padding:20px}.dark .h2b{margin-top:52px}}
   @media(max-width:860px){
     .hero{padding:36px 0 40px}
     .hero .wrap{grid-template-columns:1fr;gap:22px}
@@ -96,39 +120,56 @@
     </div>
   </article>
 
-  <div class="grid g2" style="margin-bottom:16px">
-    <article class="card">
-      <h3 data-i18n="hc_h">HackCity cyber range</h3>
-      <p data-i18n="pr_hc">A training ground for cybersecurity: a virtual city where the LRT, hospital, oil depot and stadium are run through SCADA systems, shown in 3D. Team project.</p>
-      <ul class="chips"><li>Next.js</li><li>React</li><li>TypeScript</li><li>three.js</li></ul>
-      <div class="links"><span data-i18n="private">Private repository</span></div>
-    </article>
-    <article class="card">
-      <h3>OySyn</h3>
-      <p data-i18n="pr_oy">Kazakhstani plagiarism detection service. My part: REST API for users, organizations and documents, the payer form before payment, document editing.</p>
-      <ul class="chips"><li>Django</li><li>REST API</li><li>Celery</li><li>Elasticsearch</li></ul>
-      <div class="links"><span data-i18n="private">Private repository</span></div>
-    </article>
-  </div>
-
   <div class="grid g3">
-    <article class="card">
+    <article class="card pic">
+      <img src="pro/img/work/deepverify.webp" width="1120" height="630" loading="lazy" alt="Deepfake Image Detector">
+      <div>
       <h3>Deepfake Image Detector</h3>
       <p data-i18n="pr_deep">Detects AI-generated and manipulated faces in images, documents and live video, with heatmaps that show why.</p>
       <ul class="chips"><li>PyTorch</li><li>CLIP + LoRA</li><li>Django</li><li>React</li></ul>
       <div class="links"><a href="https://github.com/imlostfromlight/Deepfake-image-detector" target="_blank" rel="noopener" data-i18n="code">Code ↗</a></div>
+    </div>
     </article>
-    <article class="card">
-      <h3>OneContract</h3>
-      <p data-i18n="pr_one">Contracts and e-signature platform: digital signature (ECP / SIGEX), SMS codes and AI summaries of documents.</p>
-      <ul class="chips"><li>Django</li><li>ECP / SIGEX</li><li>LLM</li></ul>
+    <article class="card pic">
+      <img src="pro/img/work/hackcity.webp" width="1120" height="630" loading="lazy" alt="HackCity">
+      <div>
+      <h3 data-i18n="hc_h">HackCity cyber range</h3>
+      <p data-i18n="pr_hc">A training ground for cybersecurity: a virtual city where the LRT, hospital, oil depot and stadium are run through SCADA systems, shown in 3D. Team project.</p>
+      <ul class="chips"><li>Next.js</li><li>React</li><li>TypeScript</li><li>three.js</li></ul>
       <div class="links"><span data-i18n="private">Private repository</span></div>
+    </div>
     </article>
     <article class="card">
       <h3 data-i18n="qr_name">Malicious QR detector</h3>
       <p data-i18n="pr_qr">Scores a QR code or link from 0 to 100 using heuristics, VirusTotal and Google Safe Browsing.</p>
       <ul class="chips"><li>Django REST</li><li>React</li></ul>
       <div class="links"><a href="https://github.com/imlostfromlight/Detection-of-malicious-QR-codes" target="_blank" rel="noopener" data-i18n="code">Code ↗</a></div>
+    </article>
+  </div>
+</div></section>
+
+<section id="commercial" class="dark"><div class="wrap">
+  <h2 data-i18n="h_comm">Commercial experience</h2>
+  <p class="sub" data-i18n="comm_sub">Client projects, so no code and no client names.</p>
+  <div class="nda">
+    <article class="card"><h3 data-i18n="c1_h">GIS for emergency forecasting</h3><p data-i18n="c1_p">A system that forecasts the impact of emergencies and plans the response: risk zones, what-if scenarios, forces and routes, reports. Operators work in a map-based web app in Russian, Kazakh and English.</p><ul class="chips"><li>Django</li><li>PostGIS</li><li>Celery</li><li>GeoServer</li><li>React</li></ul></article>
+    <article class="card"><h3 data-i18n="c2_h">Civil defence planning platform</h3><p data-i18n="c2_p">A platform for preparing the civil-defence section of urban planning documents: it takes source data, runs the calculations on a map and produces tables and editable CAD schemes. Every number links back to its source.</p><ul class="chips"><li>FastAPI</li><li>SQLAlchemy</li><li>React</li><li>Leaflet</li></ul></article>
+    <article class="card"><h3 data-i18n="c3_h">Scientific publishing platform</h3><p data-i18n="c3_p">Multilingual website (RU / KZ / EN) of an AI platform for academic publishing: journal selection, peer review and DOI, with separate pages for authors, reviewers and organisations.</p><ul class="chips"><li>RU / KZ / EN</li><li>SEO</li><li>API</li></ul></article>
+    <article class="card"><h3 data-i18n="c4_h">Speech training app</h3><p data-i18n="c4_p">A Windows program for speech recovery centres for children: the teacher keeps child cards and plays lessons to headphones and a bone-conduction vibrator at once.</p><ul class="chips"><li>Flutter</li><li>Dart</li><li>Windows</li></ul></article>
+    <article class="card"><h3>OySyn</h3><p data-i18n="pr_oy">Kazakhstani plagiarism detection service. My part: REST API for users, organizations and documents, the payer form before payment, document editing.</p><ul class="chips"><li>Django</li><li>REST API</li><li>Celery</li><li>Elasticsearch</li></ul></article>
+    <article class="card"><h3>OneContract</h3><p data-i18n="pr_one">Contracts and e-signature platform: digital signature (ECP / SIGEX), SMS codes and AI summaries of documents.</p><ul class="chips"><li>Django</li><li>ECP / SIGEX</li><li>LLM</li></ul></article>
+  </div>
+
+  <h2 class="h2b" data-i18n="h_prod">Own products</h2>
+  <p class="sub" data-i18n="prod_sub">Live sites you can open.</p>
+  <div class="prods">
+    <article class="pcard">
+      <img src="pro/img/work/solutions.webp" width="1120" height="630" loading="lazy" alt="Shyntemir Solutions">
+      <div class="pbody"><span class="pk" data-i18n="pd1_k">Own project · studio website</span><h3>Shyntemir Solutions</h3><p data-i18n="pd1_p">My studio website for selling websites and CRM: services, a clickable CRM example, process, FAQ and a projects section with screenshots. In three languages.</p><ul class="chips"><li>HTML / CSS / JS</li><li>RU / KZ / EN</li><li>GitHub Pages</li></ul><div class="pact"><a class="btn sm" href="https://imlostfromlight.github.io/services.html" target="_blank" rel="noopener" data-i18n="site">Open site</a></div></div>
+    </article>
+    <article class="pcard">
+      <img src="pro/img/work/safedegree.webp" width="1120" height="630" loading="lazy" alt="SafeDegree">
+      <div class="pbody"><span class="pk" data-i18n="pd2_k">Own project · website</span><h3>SafeDegree</h3><p data-i18n="pd2_p">Website of a service that guides students through their diploma projects: a clear offer, the stages of work and a free-consultation button.</p><ul class="chips"><li>Landing page</li><li>Cloudflare Pages</li></ul><div class="pact"><a class="btn sm" href="https://safedegree.pages.dev/" target="_blank" rel="noopener" data-i18n="site">Open site</a></div></div>
     </article>
   </div>
 </div></section>
@@ -152,7 +193,9 @@
     <li><span class="k" data-i18n="k_data">Data &amp; tools</span><ul class="chips"><li>PostgreSQL</li><li>MongoDB</li><li>SQL</li><li>Docker</li><li>Git</li></ul></li>
     <li><span class="k" data-i18n="k_sec">Security</span><ul class="chips"><li data-i18n="pentest">Penetration testing</li><li>Nmap</li><li>Scapy</li><li>Wazuh</li></ul></li>
     <li><span class="k" data-i18n="k_also">Also</span><ul class="chips"><li>Flutter</li><li>Dart</li><li>MQTT</li></ul></li>
+    <li><span class="k" data-i18n="k_lang">Languages</span><ul class="chips"><li data-i18n="lg1">Kazakh · native</li><li data-i18n="lg2">Russian · fluent</li><li data-i18n="lg3">English · fluent</li><li data-i18n="lg4">Chinese · learning</li><li data-i18n="lg5">Spanish · learning</li></ul></li>
   </ul>
+  <p class="meta" data-i18n="hobby">Outside work: filming, acting, singing, football, MMA, hackathons and languages.</p>
 </div></section>
 
 <section id="education"><div class="wrap">
@@ -208,7 +251,31 @@ window.DICT = {
     h_ach: 'Хакатоны', a1: 'AIESEC — 1 место', a2: 'Decentrathon — 2 место', a3: 'GameDev vs GovTech — 1 место', a4: 'SU Game Jam — лучшая junior-команда',
     h_skills: 'Навыки', llm: 'LLM-приложения', k_data: 'Данные и инструменты', k_sec: 'Безопасность', pentest: 'Пентест', k_also: 'Ещё',
     h_edu: 'Образование', e1: 'Диплом по кибербезопасности', e2k: 'Школа', e2: 'РФМШ', e2p: 'Участник команды по олимпиадному программированию',
-    h_contact: 'Ищете инженера? Давайте поговорим.', c_lead: 'Напишите в Telegram или LinkedIn и расскажите о вакансии и команде.', cv_web: 'CV онлайн'
+    h_contact: 'Ищете инженера? Давайте поговорим.', c_lead: 'Напишите в Telegram или LinkedIn и расскажите о вакансии и команде.', cv_web: 'CV онлайн',
+    h_comm: 'Коммерческий опыт',
+    comm_sub: 'Клиентские проекты, поэтому без кода и названий заказчиков.',
+    h_prod: 'Собственные продукты',
+    prod_sub: 'Живые сайты, которые можно открыть.',
+    site: 'Открыть сайт',
+    c1_h: 'ГИС для прогноза чрезвычайных ситуаций',
+    c1_p: 'Система, которая прогнозирует последствия ЧС и планирует реагирование: зоны риска, сценарии «что если», силы и маршруты, отчёты. Операторы работают в веб-приложении с картой на русском, казахском и английском.',
+    c2_h: 'Платформа планирования гражданской обороны',
+    c2_p: 'Платформа для подготовки раздела по гражданской обороне в градостроительной документации: принимает исходные данные, считает на карте и выпускает таблицы и редактируемые CAD-схемы. У каждого числа есть ссылка на источник.',
+    c3_h: 'Платформа научных публикаций',
+    c3_p: 'Многоязычный сайт (RU / KZ / EN) AI-платформы для научных публикаций: подбор журнала, рецензирование и DOI, отдельные страницы для авторов, рецензентов и организаций.',
+    c4_h: 'Приложение для тренировки речи',
+    c4_p: 'Программа для Windows для центров восстановления речи у детей: педагог ведёт карточки детей и запускает уроки сразу в наушники и в костный вибратор.',
+    pd1_k: 'Собственный проект · сайт студии',
+    pd1_p: 'Сайт моей студии по продаже сайтов и CRM: услуги, живой пример CRM, этапы работы, вопросы и раздел с проектами и скриншотами. На трёх языках.',
+    pd2_k: 'Собственный проект · сайт',
+    pd2_p: 'Сайт сервиса сопровождения дипломных проектов: понятное предложение, этапы работы и кнопка бесплатной консультации.',
+    k_lang: 'Языки',
+    lg1: 'Казахский · родной',
+    lg2: 'Русский · свободно',
+    lg3: 'Английский · свободно',
+    lg4: 'Китайский · учу',
+    lg5: 'Испанский · учу',
+    hobby: 'Вне работы: снимаю кино, занимаюсь актёрской игрой, пением, футболом, MMA, хакатонами и языками.'
   },
   kz: {
     _title: 'Shyntemir Nadyrkhan — Full-Stack және Forward Deployed Engineer',
@@ -237,7 +304,31 @@ window.DICT = {
     h_ach: 'Хакатондар', a1: 'AIESEC — 1-орын', a2: 'Decentrathon — 2-орын', a3: 'GameDev vs GovTech — 1-орын', a4: 'SU Game Jam — үздік жас команда',
     h_skills: 'Дағдылар', llm: 'LLM қосымшалары', k_data: 'Деректер мен құралдар', k_sec: 'Қауіпсіздік', pentest: 'Пентест', k_also: 'Тағы',
     h_edu: 'Білімі', e1: 'Киберқауіпсіздік дипломы', e2k: 'Мектеп', e2: 'РФММ', e2p: 'Олимпиадалық бағдарламалау командасының мүшесі',
-    h_contact: 'Инженер іздеп жүрсіз бе? Сөйлесейік.', c_lead: 'Telegram немесе LinkedIn арқылы жазып, вакансия мен команда туралы айтыңыз.', cv_web: 'CV онлайн'
+    h_contact: 'Инженер іздеп жүрсіз бе? Сөйлесейік.', c_lead: 'Telegram немесе LinkedIn арқылы жазып, вакансия мен команда туралы айтыңыз.', cv_web: 'CV онлайн',
+    h_comm: 'Коммерциялық тәжірибе',
+    comm_sub: 'Тапсырыс берушілердің жобалары, сондықтан код пен атаулар көрсетілмейді.',
+    h_prod: 'Өз өнімдерім',
+    prod_sub: 'Ашып көруге болатын жұмыс істеп тұрған сайттар.',
+    site: 'Сайтты ашу',
+    c1_h: 'Төтенше жағдайларды болжауға арналған ГАЖ',
+    c1_p: 'ТЖ салдарын болжап, әрекет етуді жоспарлайтын жүйе: тәуекел аймақтары, «не болса» сценарийлері, күштер мен бағыттар, есептер. Операторлар картасы бар веб-қосымшада орыс, қазақ және ағылшын тілдерінде жұмыс істейді.',
+    c2_h: 'Азаматтық қорғанысты жоспарлау платформасы',
+    c2_p: 'Қала құрылысы құжаттамасындағы азаматтық қорғаныс бөлімін дайындауға арналған платформа: бастапқы деректерді қабылдайды, картада есептейді, кестелер мен өңделетін CAD-сызбаларды шығарады. Әр санның дереккөзіне сілтеме бар.',
+    c3_h: 'Ғылыми жарияланымдар платформасы',
+    c3_p: 'Ғылыми жарияланымдарға арналған AI-платформаның көптілді сайты (RU / KZ / EN): журнал таңдау, рецензиялау және DOI, авторлар, рецензенттер мен ұйымдарға арналған бөлек беттер.',
+    c4_h: 'Сөйлеуді жаттықтыру қосымшасы',
+    c4_p: 'Балалардың сөйлеуін қалпына келтіру орталықтарына арналған Windows бағдарламасы: педагог балалардың карточкаларын жүргізіп, сабақтарды бір мезетте құлаққапқа да, сүйек өткізгіш вибраторға да қосады.',
+    pd1_k: 'Жеке жоба · студия сайты',
+    pd1_p: 'Сайттар мен CRM сататын студиямның сайты: қызметтер, CRM-нің тірі мысалы, жұмыс кезеңдері, сұрақтар және скриншоттары бар жобалар бөлімі. Үш тілде.',
+    pd2_k: 'Жеке жоба · сайт',
+    pd2_p: 'Дипломдық жобаларды сүйемелдеу сервисінің сайты: түсінікті ұсыныс, жұмыс кезеңдері және тегін кеңес беру түймесі.',
+    k_lang: 'Тілдер',
+    lg1: 'Қазақ тілі · ана тілім',
+    lg2: 'Орыс тілі · еркін',
+    lg3: 'Ағылшын тілі · еркін',
+    lg4: 'Қытай тілі · үйреніп жатырмын',
+    lg5: 'Испан тілі · үйреніп жатырмын',
+    hobby: 'Жұмыстан тыс: кино түсіремін, актерлік өнер, ән айту, футбол, MMA, хакатондар және тілдер үйрену.'
   }
 };
 </script>

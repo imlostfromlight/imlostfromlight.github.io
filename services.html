@@ -37,9 +37,14 @@
   .crm-note{padding:8px 14px;border-top:1px solid var(--line);color:var(--muted);font-size:11.5px}
 
   .step b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;margin-bottom:14px}
-  .shot{padding:0;overflow:hidden}
-  .shot img{width:100%;height:auto;border-bottom:1px solid var(--line)}
-  .shot>div{padding:20px}
+  .shot{padding:0;overflow:hidden;display:flex;flex-direction:column}
+  .shot img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top;border-bottom:1px solid var(--line);background:var(--soft)}
+  .shot>div{padding:18px 20px 22px;display:flex;flex-direction:column;flex:1}
+  .shot .links{margin-top:auto;padding-top:14px}
+  .kind{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+  #work .feature{margin-bottom:16px}
+  #work .feature img{object-position:center}
+  #work .feature>div{display:flex;flex-direction:column;justify-content:center}
   #work .lead{margin-bottom:28px}
   details{border:1px solid var(--line);border-radius:14px;background:#fff;margin-bottom:12px;padding:0 20px}
   summary{cursor:pointer;font-weight:700;padding:18px 0}
@@ -58,6 +63,10 @@
   @media(max-width:860px){
     .hero{padding:40px 0 48px}
     .hero .wrap{grid-template-columns:1fr;gap:32px}
+  }
+  @media(min-width:601px) and (max-width:860px){
+    #work .grid>.shot:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}
+    #work .grid>.shot:last-child img{height:100%;aspect-ratio:auto;border-bottom:0;border-right:1px solid var(--line)}
   }
   @media(max-width:600px){
     .crm-body{grid-template-columns:1fr}
@@ -166,19 +175,49 @@
 
 <section id="work" class="soft"><div class="wrap">
   <h2 data-i18n="h_work">Мои проекты</h2>
-  <p class="lead" data-i18n="work_note">Это мои, командные и рабочие проекты, а не заказы клиентов — по ним видно, что я умею.</p>
+  <p class="lead" data-i18n="work_note">Это мои личные, командные и рабочие проекты, а не заказы клиентов — по ним видно, что я умею. Данные на скриншотах демонстрационные.</p>
+
+  <article class="card feature">
+    <img src="pro/img/work/brainaudio.webp" width="1120" height="630" loading="lazy" alt="BrainAudio">
+    <div><span class="kind" data-i18n="k1">Приложение для Windows</span><h3>BrainAudio</h3><p data-i18n="m1">Программа для центров восстановления речи у детей. Педагог ведёт карточки детей, подбирает уроки и запускает их сразу в наушники и в костный вибратор. История занятий выгружается в таблицу. Работает на русском, казахском и английском.</p></div>
+  </article>
+
   <div class="grid g3">
     <article class="card shot">
-      <img src="pro/polka.jpg" width="1120" height="700" loading="lazy" alt="Polka.ai">
-      <div><h3>Polka.ai</h3><p data-i18n="m1">Подбор товаров для магазинов с прогнозом продаж.</p><div class="links"><a href="https://polka-ai.pages.dev/" target="_blank" rel="noopener" data-i18n="demo">Открыть демо ↗</a></div></div>
+      <img src="pro/img/work/polka.webp" width="1120" height="630" loading="lazy" alt="Polka.ai">
+      <div><span class="kind" data-i18n="k2">Веб-сервис</span><h3>Polka.ai</h3><p data-i18n="m2">Подсказывает торговому представителю, что предложить магазину, и показывает прогноз продаж. 1 место на AIESEC 2026.</p><div class="links"><a href="https://polka-ai.pages.dev/" target="_blank" rel="noopener" data-i18n="demo">Открыть демо ↗</a></div></div>
     </article>
-    <article class="card">
-      <h3>OySyn</h3>
-      <p data-i18n="m2">Сервис проверки на плагиат: работал над API, формой перед оплатой и документами.</p>
+    <article class="card shot">
+      <img src="pro/img/work/safedegree.webp" width="1120" height="630" loading="lazy" alt="SafeDegree">
+      <div><span class="kind" data-i18n="k3">Лендинг</span><h3>SafeDegree</h3><p data-i18n="m3">Сайт сервиса сопровождения дипломных проектов: понятное предложение, этапы работы и кнопка бесплатной консультации.</p><div class="links"><a href="https://safedegree.pages.dev/" target="_blank" rel="noopener" data-i18n="demo">Открыть демо ↗</a></div></div>
     </article>
-    <article class="card">
-      <h3>HackCity</h3>
-      <p data-i18n="m3">Киберполигон: веб-панель виртуального города с SCADA-объектами. Командный проект.</p>
+    <article class="card shot">
+      <img src="pro/img/work/hackcity.webp" width="1120" height="630" loading="lazy" alt="HackCity">
+      <div><span class="kind" data-i18n="k4">Панель управления</span><h3>HackCity</h3><p data-i18n="m4">Киберполигон: виртуальный город, где статус и нагрузка бизнес-центров, стадиона, больницы и нефтебазы видны в одном окне. Командный проект.</p></div>
+    </article>
+    <article class="card shot">
+      <img src="pro/img/work/deepverify.webp" width="1120" height="630" loading="lazy" alt="DeepVerify AI">
+      <div><span class="kind" data-i18n="k5">Веб-сервис</span><h3>DeepVerify AI</h3><p data-i18n="m5">Проверка, настоящее ли изображение: загрузили фото или включили камеру — получили заключение о дипфейке.</p><div class="links"><a href="https://deepfake-image-detector.vercel.app/" target="_blank" rel="noopener" data-i18n="demo">Открыть демо ↗</a></div></div>
+    </article>
+    <article class="card shot">
+      <img src="pro/img/work/nike.webp" width="1120" height="630" loading="lazy" alt="Nike(alike)">
+      <div><span class="kind" data-i18n="k6">Интернет-магазин</span><h3>Nike(alike)</h3><p data-i18n="m6">Учебный магазин кроссовок: каталог с фильтрами по категории, модели и полу, поиск, корзина и избранное.</p></div>
+    </article>
+    <article class="card shot">
+      <img src="pro/img/work/aitushop.webp" width="1120" height="630" loading="lazy" alt="AITU Shop">
+      <div><span class="kind" data-i18n="k7">Интернет-магазин</span><h3>AITU Shop</h3><p data-i18n="m7">Магазин мерча университета Astana IT University: вход через Google, корзина, оплата картой через Stripe, отзывы.</p></div>
+    </article>
+    <article class="card shot">
+      <img src="pro/img/work/qazaqsha.webp" width="1120" height="630" loading="lazy" alt="Qazaqsha">
+      <div><span class="kind" data-i18n="k8">Образовательный сайт</span><h3>Qazaqsha</h3><p data-i18n="m8">Сайт для изучения казахского языка: переводчик, практика чтения и грамматики, общение с носителями.</p></div>
+    </article>
+    <article class="card shot">
+      <img src="pro/img/work/lms.webp" width="1120" height="630" loading="lazy" alt="LMS.ai">
+      <div><span class="kind" data-i18n="k9">Образовательная платформа</span><h3>LMS.ai</h3><p data-i18n="m9">Платформа для подготовки к IELTS и SAT. Преподаватель создаёт тесты и материалы, ученик проходит их на время, а ИИ разбирает слабые места и подсказывает, что повторить. Есть рейтинг группы.</p></div>
+    </article>
+    <article class="card shot">
+      <img src="pro/img/work/anime.webp" width="1120" height="630" loading="lazy" alt="Shanti Anime">
+      <div><span class="kind" data-i18n="k10">Сайт-портфолио</span><h3>Shanti Anime</h3><p data-i18n="m10">Личный сайт в стиле аниме: анимации, 3D-модель и гостевая книга.</p><div class="links"><a href="https://shanti-anime.vercel.app/" target="_blank" rel="noopener" data-i18n="demo">Открыть демо ↗</a></div></div>
     </article>
   </div>
 </div></section>
@@ -246,10 +285,27 @@ window.DICT = {
     y2k: 'Experience', y2: '3+ years of corporate software development', y2t: 'Full-Stack and Forward Deployed Engineer: from the client’s problem to the release.',
     y3k: 'Security', y3: 'A diploma in Cybersecurity', y3t: 'Astana IT University. Access and client data are planned from the start.',
     y4k: 'Result', y4: '1st place at AIESEC 2026', y4t: 'Our team built a recommender for sales representatives.',
-    h_work: 'My projects', work_note: 'These are my own, team and employer projects, not client orders — they show what I can do.',
-    m1: 'Product recommendations for stores with a sales forecast.',
-    m2: 'A plagiarism detection service: I worked on the API, the payment form and documents.',
-    m3: 'A cyber range: the web panel of a virtual city with SCADA facilities. Team project.',
+    h_work: 'My projects', work_note: 'These are my own, team and employer projects, not client orders — they show what I can do. Data in the screenshots is demo data.',
+    k1: 'Windows app',
+    k2: 'Web service',
+    k3: 'Landing page',
+    k4: 'Control panel',
+    k5: 'Web service',
+    k6: 'Online store',
+    k7: 'Online store',
+    k8: 'Learning site',
+    k9: 'Learning platform',
+    k10: 'Portfolio site',
+    m1: 'A program for speech recovery centres for children. The teacher keeps child cards, picks lessons and plays them to headphones and a bone-conduction vibrator at once. Session history exports to a spreadsheet. Works in Russian, Kazakh and English.',
+    m2: 'Tells a sales rep what to offer a store and shows a sales forecast. 1st place at AIESEC 2026.',
+    m3: 'A site for a thesis-support service: a clear offer, the steps of the work and a free-consultation button.',
+    m4: 'A cyber range: a virtual city where the status and load of business centres, a stadium, a hospital and an oil depot are visible in one window. Team project.',
+    m5: 'Checks whether an image is real: upload a photo or switch on the camera and get a deepfake verdict.',
+    m6: 'A practice sneaker store: catalogue with filters by category, model and gender, search, cart and favourites.',
+    m7: 'Merch store of Astana IT University: Google sign-in, cart, card payment through Stripe, reviews.',
+    m8: 'A site for learning Kazakh: a translator, reading and grammar practice, talking to native speakers.',
+    m9: 'A platform for IELTS and SAT prep. Teachers create tests and materials, students take them against the clock, and AI points out weak spots and what to revise. Includes a group leaderboard.',
+    m10: 'A personal anime-style site: animations, a 3D model and a guestbook.',
     demo: 'Live demo ↗', code: 'Code ↗',
     h_faq: 'FAQ',
     q1: 'How much does it cost?', a1: 'It depends on the scope. After a few questions about your task I give an estimate, and only then we start.',
@@ -292,10 +348,27 @@ window.DICT = {
     y2k: 'Тәжірибе', y2: '3+ жыл корпоративтік әзірлеу', y2t: 'Full-Stack және Forward Deployed Engineer: клиент мәселесінен релизге дейін.',
     y3k: 'Қауіпсіздік', y3: 'Киберқауіпсіздік дипломы', y3t: 'Astana IT University. Қолжетімділік пен клиент деректерін басынан ойластырамын.',
     y4k: 'Нәтиже', y4: 'AIESEC 2026 — 1-орын', y4t: 'Командамен сауда өкілдеріне арналған көмекші жасадық.',
-    h_work: 'Жобаларым', work_note: 'Бұл клиент тапсырысы емес, өзімнің, командалық және жұмыстағы жобаларым — не істей алатыным көрінеді.',
-    m1: 'Дүкенге тауар таңдау және сатылым болжамы.',
-    m2: 'Плагиатты тексеру сервисі: API, төлем алдындағы форма және құжаттармен жұмыс істедім.',
-    m3: 'Киберполигон: SCADA нысандары бар виртуалды қаланың веб-панелі. Командалық жоба.',
+    h_work: 'Жобаларым', work_note: 'Бұл клиент тапсырысы емес, өзімнің, командалық және жұмыстағы жобаларым — не істей алатыным көрінеді. Скриншоттардағы деректер демонстрациялық.',
+    k1: 'Windows бағдарламасы',
+    k2: 'Веб-сервис',
+    k3: 'Лендинг',
+    k4: 'Басқару тақтасы',
+    k5: 'Веб-сервис',
+    k6: 'Интернет-дүкен',
+    k7: 'Интернет-дүкен',
+    k8: 'Оқу сайты',
+    k9: 'Білім беру платформасы',
+    k10: 'Портфолио сайты',
+    m1: 'Балаларға арналған сөйлеуді қалпына келтіру орталықтарына арналған бағдарлама. Педагог балалардың карточкаларын жүргізеді, сабақтарды таңдап, оларды бір мезетте құлаққапқа да, сүйек өткізгіш вибраторға да қосады. Сабақ тарихы кестеге жүктеледі. Орыс, қазақ және ағылшын тілдерінде жұмыс істейді.',
+    m2: 'Сауда өкіліне дүкенге не ұсыну керек екенін айтады және сатылым болжамын көрсетеді. AIESEC 2026-да 1 орын.',
+    m3: 'Дипломдық жобаларды сүйемелдеу сервисінің сайты: түсінікті ұсыныс, жұмыс кезеңдері және тегін кеңес беру батырмасы.',
+    m4: 'Киберполигон: бизнес-орталықтар, стадион, аурухана және мұнай базасының күйі мен жүктемесі бір терезеде көрінетін виртуалды қала. Командалық жоба.',
+    m5: 'Суреттің шынайы екенін тексеру: фото жүктеңіз немесе камераны қосыңыз — дипфейк туралы қорытынды алыңыз.',
+    m6: 'Оқу мақсатындағы кроссовка дүкені: санат, модель және жыныс бойынша сүзгісі бар каталог, іздеу, себет және таңдаулылар.',
+    m7: 'Astana IT University мерч-дүкені: Google арқылы кіру, себет, Stripe арқылы картамен төлеу, пікірлер.',
+    m8: 'Қазақ тілін үйренуге арналған сайт: аудармашы, оқу мен грамматика жаттығулары, ана тілі тасымалдаушыларымен сөйлесу.',
+    m9: 'IELTS және SAT-қа дайындық платформасы. Оқытушы тест пен материал жасайды, оқушы уақытпен тапсырады, ал ЖИ әлсіз тұстарды көрсетіп, нені қайталауды айтады. Топ рейтингі бар.',
+    m10: 'Аниме стиліндегі жеке сайт: анимациялар, 3D-модель және қонақ кітабы.',
     demo: 'Демоны ашу ↗', code: 'Код ↗',
     h_faq: 'Жиі қойылатын сұрақтар',
     q1: 'Қанша тұрады?', a1: 'Көлеміне байланысты. Міндетіңіз туралы бірнеше сұрақтан кейін бағасын айтамын, содан кейін ғана бастаймыз.',
